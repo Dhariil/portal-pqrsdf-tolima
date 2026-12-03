@@ -8,6 +8,8 @@
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      overflow-x: hidden;
       background: #ffffff;
     }
   </style>
@@ -32,8 +34,10 @@
       color: var(--p-ink);
       background: var(--p-canvas);
       line-height: 1.55;
-      padding: 14px clamp(12px, 2vw, 20px) 28px;
+      padding: 8px 12px 16px;
       width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       border-radius: 14px;
       -webkit-font-smoothing: antialiased;
     }
@@ -141,7 +145,7 @@
       width: 100%;
       border-radius: 12px;
       overflow: hidden;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
       box-shadow: 0 10px 26px rgba(24, 26, 31, 0.08);
     }
 
@@ -155,11 +159,11 @@
     .pqrsdf-portal .pq-hero-split {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
-      gap: 28px;
+      gap: 24px;
       align-items: start;
-      padding-bottom: 30px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--p-rule);
-      margin-bottom: 30px;
+      margin-bottom: 20px;
     }
 
     .pqrsdf-portal .pq-kicker {
@@ -169,12 +173,12 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--p-vino);
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .pqrsdf-portal .pq-hero-title {
-      margin: 0 0 14px;
-      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 2.6vw, 2.1rem);
       font-weight: 700;
       line-height: 1.14;
       letter-spacing: -0.025em;
@@ -182,8 +186,8 @@
     }
 
     .pqrsdf-portal .pq-hero-lead {
-      margin: 0 0 26px;
-      font-size: 1.02rem;
+      margin: 0 0 18px;
+      font-size: 0.95rem;
       color: var(--p-ink-soft);
       max-width: 48ch;
     }
@@ -243,7 +247,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 15px 4px;
+      padding: 10px 4px;
       border-bottom: 1px solid var(--p-rule);
       transition: padding-left 0.2s ease, border-color 0.2s ease;
     }
@@ -284,7 +288,7 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
 
     .pqrsdf-portal .pq-section-intro h2 {
@@ -320,7 +324,7 @@
 
     .pqrsdf-portal .pq-flip {
       width: 100%;
-      height: 232px;
+      height: 188px;
       perspective: 1100px;
       cursor: pointer;
       outline: none;
@@ -382,15 +386,15 @@
     }
 
     .pqrsdf-portal .pq-flip-front svg {
-      width: 46px;
-      height: 46px;
-      margin-bottom: 8px;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 4px;
       opacity: 0.94;
     }
 
     .pqrsdf-portal .pq-flip-front h3 {
-      margin: 0 0 4px;
-      font-size: 1.15rem;
+      margin: 0 0 2px;
+      font-size: 1.04rem;
       font-weight: 700;
       line-height: 1.25;
       letter-spacing: -0.01em;
@@ -445,21 +449,22 @@
       border-top: 4px solid var(--accent, var(--p-vino));
       transform: rotateY(180deg);
       justify-content: space-between;
+      padding: 14px;
       box-shadow: 0 12px 26px rgba(24, 26, 31, 0.08);
     }
 
     .pqrsdf-portal .pq-flip-back h4 {
-      margin: 0 0 6px;
-      font-size: 0.95rem;
+      margin: 0 0 5px;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--p-ink);
     }
 
     .pqrsdf-portal .pq-flip-back p {
       margin: 0;
-      font-size: 0.81rem;
+      font-size: 0.79rem;
       color: var(--p-ink-soft);
-      line-height: 1.44;
+      line-height: 1.4;
     }
 
     .pqrsdf-portal .pq-flip-foot {
@@ -489,12 +494,12 @@
 
     /* Franja inferior abierta de 3 columnas (sin contenedores) */
     .pqrsdf-portal .pq-footer-strip {
-      margin-top: 32px;
-      padding-top: 22px;
+      margin-top: 22px;
+      padding-top: 16px;
       border-top: 1px solid var(--p-rule);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 18px;
     }
 
     .pqrsdf-portal .pq-strip-col h3 {
@@ -508,7 +513,7 @@
 
     .pqrsdf-portal .pq-strip-col p {
       margin: 0 0 5px;
-      font-size: 0.88rem;
+      font-size: 0.83rem;
       color: var(--p-ink-soft);
     }
 
