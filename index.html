@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sistema de PQRSDF · Gobernación del Tolima</title>
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
     html, body {
       margin: 0;
       padding: 0;
@@ -34,7 +37,7 @@
       color: var(--p-ink);
       background: var(--p-canvas);
       line-height: 1.55;
-      padding: 8px 12px 16px;
+      padding: 10px 18px 18px 14px;
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
@@ -158,12 +161,17 @@
     /* Composición asimétrica superior */
     .pqrsdf-portal .pq-hero-split {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       gap: 24px;
       align-items: start;
       padding-bottom: 20px;
       border-bottom: 1px solid var(--p-rule);
       margin-bottom: 20px;
+    }
+
+    .pqrsdf-portal .pq-hero-split > * {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .pqrsdf-portal .pq-kicker {
@@ -249,12 +257,20 @@
       gap: 16px;
       padding: 10px 4px;
       border-bottom: 1px solid var(--p-rule);
-      transition: padding-left 0.2s ease, border-color 0.2s ease;
+      transition: border-color 0.2s ease;
+    }
+
+    .pqrsdf-portal .pq-index-item > div {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .pqrsdf-portal .pq-index-item:hover {
-      padding-left: 8px;
       border-bottom-color: var(--p-ink);
+    }
+
+    .pqrsdf-portal .pq-index-item:hover strong {
+      color: var(--p-vino);
     }
 
     .pqrsdf-portal .pq-index-item strong {
@@ -498,8 +514,13 @@
       padding-top: 16px;
       border-top: 1px solid var(--p-rule);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
+    }
+
+    .pqrsdf-portal .pq-strip-col {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .pqrsdf-portal .pq-strip-col h3 {
@@ -808,10 +829,15 @@
 
     .pqrsdf-portal .pq-meta-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
       padding: 20px 0;
       border-bottom: 1px solid var(--p-rule);
+    }
+
+    .pqrsdf-portal .pq-meta-grid > div {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .pqrsdf-portal .pq-meta-label {
@@ -949,7 +975,7 @@
     /* Lista editorial en 2 columnas para los 7 estados */
     .pqrsdf-portal .pq-states-list {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0 36px;
       border-top: 1px solid var(--p-rule);
     }
@@ -1062,9 +1088,9 @@
       display: none !important;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 760px) {
       .pqrsdf-portal .pq-hero-split {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 22px;
       }
 
@@ -1075,12 +1101,12 @@
       }
 
       .pqrsdf-portal .pq-footer-strip {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 18px;
       }
 
       .pqrsdf-portal .pq-states-list {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
