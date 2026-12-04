@@ -19,1502 +19,2131 @@
 </head>
 <body>
 <div id="pqrsdf-portal-root" class="pqrsdf-portal">
-<style>
-.pqrsdf-portal {
-  --p-canvas: #ffffff;
-  --p-soft: #f8f9fa;
-  --p-ink: #181a1f;
-  --p-ink-soft: #434852;
-  --p-muted: #686d78;
-  --p-blue: #2b6cb0;
-  --p-vino: #7A192D;
-  --p-gold: #b88924;
-  --p-rule: rgba(24, 26, 31, 0.11);
-  --p-rule-soft: rgba(24, 26, 31, 0.06);
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
-  color: var(--p-ink);
-  background: var(--p-canvas);
-  line-height: 1.45;
-  padding: 4px 16px 8px 8px;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-.pqrsdf-portal *,
-.pqrsdf-portal *::before,
-.pqrsdf-portal *::after {
-  box-sizing: border-box;
-}
-.pqrsdf-portal a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.pqrsdf-portal .pq-wrap {
-  width: 100%;
-  max-width: 100%;
-  margin: 0 auto;
-}
-.pqrsdf-portal .pq-view {
-  display: none;
-  animation: pqReveal 0.22s ease-out;
-}
-.pqrsdf-portal .pq-view.is-active {
-  display: block;
-}
-@keyframes pqReveal {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Barra mínima textual solo en vistas internas */
-.pqrsdf-portal .pq-subnav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 10px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--p-rule);
-}
-.pqrsdf-portal .pq-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--p-ink);
-}
-.pqrsdf-portal .pq-back:hover {
-  color: var(--p-vino);
-}
-.pqrsdf-portal .pq-sublinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.pqrsdf-portal .pq-sublink {
-  position: relative;
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: var(--p-muted);
-  padding: 2px 0;
-}
-.pqrsdf-portal .pq-sublink:hover {
-  color: var(--p-ink);
-}
-.pqrsdf-portal .pq-sublink.is-active {
-  color: var(--p-vino);
-  font-weight: 600;
-}
-.pqrsdf-portal .pq-sublink.is-active::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 2px;
-  background: var(--p-vino);
-}
-
-/* Banner oficial compacto centrado */
-.pqrsdf-portal .pq-banner-img {
-  max-height: 145px;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin: 0 auto 12px;
-  border-radius: 10px;
-}
-
-/* Franja horizontal única de acciones */
-.pqrsdf-portal .pq-action-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 18px;
-  padding-bottom: 12px;
-  margin-bottom: 12px;
-  border-bottom: 1px solid var(--p-rule);
-}
-.pqrsdf-portal .pq-action-bar > * {
-  min-width: 0;
-}
-.pqrsdf-portal .pq-cta-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.pqrsdf-portal .pq-btn-solid {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 18px;
-  border-radius: 999px;
-  background: var(--p-ink);
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background-color 0.2s;
-}
-.pqrsdf-portal .pq-btn-solid:hover {
-  background: var(--p-vino);
-}
-.pqrsdf-portal .pq-btn-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(24, 26, 31, 0.24);
-  background: transparent;
-  color: var(--p-ink);
-  font-size: 0.85rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: border-color 0.2s, color 0.2s;
-}
-.pqrsdf-portal .pq-btn-outline:hover {
-  border-color: var(--p-blue);
-  color: var(--p-blue);
-}
-.pqrsdf-portal .pq-quick-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-}
-.pqrsdf-portal .pq-qlink {
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: var(--p-ink-soft);
-  padding: 3px 0;
-  border-bottom: 1px solid transparent;
-  transition: color 0.18s, border-color 0.18s;
-}
-.pqrsdf-portal .pq-qlink:hover {
-  color: var(--p-vino);
-  border-bottom-color: var(--p-vino);
-}
-
-/* Cabecera en una sola línea para tipologías */
-.pqrsdf-portal .pq-types-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 16px;
-  margin-bottom: 10px;
-}
-.pqrsdf-portal .pq-types-head h2 {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--p-ink);
-}
-.pqrsdf-portal .pq-types-head span {
-  font-size: 0.8rem;
-  color: var(--p-muted);
-}
-
-/* 7 Flip-Cards dinámicas compactas (Grid 4+3) */
-.pqrsdf-portal .pq-flip-row-4 {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 10px;
-}
-.pqrsdf-portal .pq-flip-row-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  max-width: 75%;
-  margin: 0 auto;
-}
-.pqrsdf-portal .pq-flip {
-  width: 100%;
-  height: 112px;
-  perspective: 1000px;
-  cursor: pointer;
-  outline: none;
-}
-.pqrsdf-portal .pq-flip-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  border-radius: 12px;
-}
-.pqrsdf-portal .pq-flip:hover .pq-flip-inner,
-.pqrsdf-portal .pq-flip:focus-visible .pq-flip-inner,
-.pqrsdf-portal .pq-flip.is-flipped .pq-flip-inner {
-  transform: rotateY(180deg);
-}
-.pqrsdf-portal .pq-flip:focus-visible {
-  outline: 2px solid var(--p-blue);
-  outline-offset: 3px;
-  border-radius: 12px;
-}
-.pqrsdf-portal .pq-flip-front,
-.pqrsdf-portal .pq-flip-back {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.pqrsdf-portal .pq-flip-front {
-  color: #ffffff;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 10px 12px;
-  gap: 4px;
-  box-shadow: 0 6px 14px rgba(24, 26, 31, 0.1);
-}
-.pqrsdf-portal .pq-flip-front svg {
-  width: 26px;
-  height: 26px;
-  opacity: 0.94;
-}
-.pqrsdf-portal .pq-flip-front h3 {
-  margin: 0;
-  font-size: 0.92rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-.pqrsdf-portal .pq-flip-hint {
-  font-size: 0.68rem;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.pqrsdf-portal .pq-tone-carbon { background: #1d2025; --accent: #1d2025; }
-.pqrsdf-portal .pq-tone-azul { background: #1e4b7a; --accent: #1e4b7a; }
-.pqrsdf-portal .pq-tone-vino { background: #6b1627; --accent: #6b1627; }
-.pqrsdf-portal .pq-tone-pizarra { background: #334155; --accent: #334155; }
-.pqrsdf-portal .pq-tone-terracota { background: #8c4a27; --accent: #8c4a27; }
-.pqrsdf-portal .pq-tone-indigo { background: #37436b; --accent: #37436b; }
-.pqrsdf-portal .pq-tone-bosque { background: #21573c; --accent: #21573c; }
-
-.pqrsdf-portal .pq-flip-back {
-  background: #ffffff;
-  color: var(--p-ink);
-  border: 1px solid var(--p-rule);
-  border-top: 3px solid var(--accent, var(--p-vino));
-  transform: rotateY(180deg);
-  justify-content: space-between;
-  padding: 10px 12px;
-}
-.pqrsdf-portal .pq-flip-back p {
-  margin: 0;
-  font-size: 0.73rem;
-  color: var(--p-ink-soft);
-  line-height: 1.32;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.pqrsdf-portal .pq-flip-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding-top: 6px;
-  border-top: 1px solid var(--p-rule-soft);
-  font-size: 0.7rem;
-}
-.pqrsdf-portal .pq-flip-plazo {
-  font-weight: 600;
-  color: var(--p-vino);
-}
-.pqrsdf-portal .pq-flip-go {
-  font-weight: 600;
-  color: var(--p-blue);
-}
-.pqrsdf-portal .pq-flip-go:hover {
-  text-decoration: underline;
-}
-
-/* Pie mínimo en una sola línea */
-.pqrsdf-portal .pq-mini-foot {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--p-rule);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px 14px;
-  font-size: 0.78rem;
-  color: var(--p-muted);
-  text-align: center;
-}
-.pqrsdf-portal .pq-mini-foot strong {
-  color: var(--p-ink-soft);
-  font-weight: 600;
-}
-
-/* Encabezados de vistas internas */
-.pqrsdf-portal .pq-view-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-.pqrsdf-portal .pq-view-head h2 {
-  margin: 0 0 4px;
-  font-size: clamp(1.25rem, 2.2vw, 1.45rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.pqrsdf-portal .pq-view-head p {
-  margin: 0;
-  color: var(--p-muted);
-  font-size: 0.88rem;
-  max-width: 62ch;
-}
-.pqrsdf-portal .pq-search-line {
-  width: 100%;
-  max-width: 300px;
-  padding: 8px 4px;
-  border: none;
-  border-bottom: 1.5px solid rgba(24, 26, 31, 0.24);
-  background: transparent;
-  font-family: inherit;
-  font-size: 0.9rem;
-  color: var(--p-ink);
-  outline: none;
-}
-.pqrsdf-portal .pq-search-line:focus {
-  border-bottom-color: var(--p-vino);
-}
-
-/* Buscador nativo de radicado */
-.pqrsdf-portal .pq-lookup-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-  padding: 12px 0 14px;
-  border-top: 1px solid var(--p-rule);
-  border-bottom: 1px solid var(--p-rule);
-  margin-bottom: 14px;
-}
-.pqrsdf-portal .pq-lookup-input {
-  flex: 1 1 260px;
-  padding: 10px 16px;
-  border: 1px solid rgba(24, 26, 31, 0.2);
-  border-radius: 999px;
-  background: var(--p-soft);
-  font-family: inherit;
-  font-size: 0.92rem;
-  color: var(--p-ink);
-  outline: none;
-}
-.pqrsdf-portal .pq-lookup-input:focus {
-  background: #ffffff;
-  border-color: var(--p-blue);
-  box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.14);
-}
-.pqrsdf-portal .pq-lookup-btn {
-  padding: 10px 22px;
-  border: none;
-  border-radius: 999px;
-  background: var(--p-ink);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.pqrsdf-portal .pq-lookup-btn:hover {
-  background: var(--p-vino);
-}
-.pqrsdf-portal .pq-lookup-btn:disabled {
-  opacity: 0.55;
-  cursor: wait;
-}
-.pqrsdf-portal .pq-lookup-hint {
-  width: 100%;
-  margin: 0;
-  font-size: 0.78rem;
-  color: var(--p-muted);
-}
-.pqrsdf-portal .pq-lookup-msg {
-  padding: 12px 16px;
-  border-radius: 10px;
-  background: var(--p-soft);
-  border: 1px solid var(--p-rule);
-  font-size: 0.88rem;
-  color: var(--p-ink-soft);
-}
-.pqrsdf-portal .pq-lookup-msg.is-error {
-  border-left: 4px solid var(--p-vino);
-  background: #fdf6f7;
-  color: var(--p-vino);
-}
-.pqrsdf-portal .pq-lookup-msg.is-warn {
-  border-left: 4px solid var(--p-gold);
-  background: #fdfaf2;
-}
-.pqrsdf-portal .pq-kicker {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--p-vino);
-  margin-bottom: 2px;
-}
-.pqrsdf-portal .pq-res-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--p-rule);
-}
-.pqrsdf-portal .pq-res-code {
-  margin: 0;
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--p-ink);
-}
-.pqrsdf-portal .pq-res-type {
-  font-size: 0.82rem;
-  color: var(--p-muted);
-  margin: 2px 0 0;
-}
-.pqrsdf-portal .pq-status-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  background: rgba(43, 108, 176, 0.1);
-  color: var(--p-blue);
-}
-.pqrsdf-portal .pq-status-pill.st-green { background: rgba(33, 87, 60, 0.12); color: #21573c; }
-.pqrsdf-portal .pq-status-pill.st-gold { background: rgba(184, 137, 36, 0.16); color: #8a6209; }
-.pqrsdf-portal .pq-status-pill.st-vino { background: rgba(122, 25, 45, 0.12); color: var(--p-vino); }
-.pqrsdf-portal .pq-status-pill.st-gray { background: #eef1f5; color: #475569; }
-.pqrsdf-portal .pq-progress-wrap {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--p-rule);
-}
-.pqrsdf-portal .pq-progress-steps {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
-}
-.pqrsdf-portal .pq-pstep {
-  position: relative;
-  text-align: center;
-  font-size: 0.76rem;
-  color: var(--p-muted);
-  padding-top: 20px;
-}
-.pqrsdf-portal .pq-pstep::before {
-  content: "";
-  position: absolute;
-  top: 7px;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--p-rule);
-}
-.pqrsdf-portal .pq-pstep::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 2px solid rgba(24, 26, 31, 0.25);
-}
-.pqrsdf-portal .pq-pstep.is-done { color: var(--p-ink); font-weight: 500; }
-.pqrsdf-portal .pq-pstep.is-done::before,
-.pqrsdf-portal .pq-pstep.is-done::after { background: var(--p-blue); border-color: var(--p-blue); }
-.pqrsdf-portal .pq-pstep.is-current { color: var(--p-vino); font-weight: 700; }
-.pqrsdf-portal .pq-pstep.is-current::before,
-.pqrsdf-portal .pq-pstep.is-current::after { background: var(--p-vino); border-color: var(--p-vino); }
-.pqrsdf-portal .pq-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--p-rule);
-}
-.pqrsdf-portal .pq-meta-grid > div {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.pqrsdf-portal .pq-meta-label {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--p-vino);
-  margin-bottom: 3px;
-}
-.pqrsdf-portal .pq-meta-val {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--p-ink);
-}
-.pqrsdf-portal .pq-privacy-foot {
-  margin: 10px 0 0;
-  font-size: 0.78rem;
-  color: var(--p-muted);
-}
-
-/* Nota legal y marco de Google Drive */
-.pqrsdf-portal .pq-legal-note {
-  border-left: 3px solid var(--p-gold);
-  padding: 4px 0 4px 12px;
-  margin-bottom: 12px;
-  font-size: 0.84rem;
-  color: var(--p-ink-soft);
-}
-.pqrsdf-portal .pq-frame-shell {
-  width: 100%;
-  background: #ffffff;
-  border: 1px solid var(--p-rule);
-  border-radius: 10px;
-  overflow: hidden;
-}
-.pqrsdf-portal .pq-frame-shell iframe {
-  display: block;
-  width: 100%;
-  border: 0;
-}
-
-/* Pestañas textuales */
-.pqrsdf-portal .pq-text-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  border-bottom: 1px solid var(--p-rule);
-  margin-bottom: 14px;
-}
-.pqrsdf-portal .pq-text-tab {
-  background: transparent;
-  box-shadow: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  padding: 8px 2px;
-  margin-bottom: -1px;
-  font-family: inherit;
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--p-muted);
-  cursor: pointer;
-}
-.pqrsdf-portal .pq-text-tab:hover { color: var(--p-ink); }
-.pqrsdf-portal .pq-text-tab.is-active {
-  color: var(--p-vino);
-  font-weight: 600;
-  border-bottom-color: var(--p-vino);
-}
-
-/* Instructivo y FAQ compactos */
-.pqrsdf-portal .pq-inst-sec { display: none; }
-.pqrsdf-portal .pq-inst-sec.is-active { display: block; }
-.pqrsdf-portal .pq-inst-sec h3 {
-  margin: 0 0 10px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--p-ink);
-}
-.pqrsdf-portal .pq-step-row {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  gap: 12px;
-  padding: 12px 0;
-  border-top: 1px solid var(--p-rule);
-}
-.pqrsdf-portal .pq-step-row:last-of-type {
-  border-bottom: 1px solid var(--p-rule);
-  margin-bottom: 12px;
-}
-.pqrsdf-portal .pq-step-num {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--p-vino);
-}
-.pqrsdf-portal .pq-step-row h4 { margin: 0 0 2px; font-size: 0.94rem; }
-.pqrsdf-portal .pq-step-row p { margin: 0; font-size: 0.85rem; color: var(--p-ink-soft); }
-.pqrsdf-portal .pq-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 8px;
-}
-.pqrsdf-portal .pq-table th,
-.pqrsdf-portal .pq-table td {
-  text-align: left;
-  padding: 10px 8px;
-  border-bottom: 1px solid var(--p-rule);
-  font-size: 0.86rem;
-}
-.pqrsdf-portal .pq-table th {
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--p-vino);
-  border-bottom: 1.5px solid var(--p-ink);
-}
-.pqrsdf-portal .pq-states-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 28px;
-  border-top: 1px solid var(--p-rule);
-}
-.pqrsdf-portal .pq-state-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--p-rule);
-}
-.pqrsdf-portal .pq-state-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  margin-top: 5px;
-  flex-shrink: 0;
-  background: var(--p-blue);
-}
-.pqrsdf-portal .pq-state-dot.d-gold { background: var(--p-gold); }
-.pqrsdf-portal .pq-state-dot.d-vino { background: var(--p-vino); }
-.pqrsdf-portal .pq-state-dot.d-green { background: #21573c; }
-.pqrsdf-portal .pq-state-dot.d-gray { background: #64748b; }
-.pqrsdf-portal .pq-state-row h4 { margin: 0 0 2px; font-size: 0.9rem; }
-.pqrsdf-portal .pq-state-row p { margin: 0; font-size: 0.82rem; color: var(--p-muted); }
-
-/* Acordeón abierto por líneas */
-.pqrsdf-portal .pq-acc-list { border-top: 1px solid var(--p-rule); }
-.pqrsdf-portal .pq-acc-item { border-bottom: 1px solid var(--p-rule); }
-.pqrsdf-portal .pq-acc-btn {
-  width: 100%;
-  background: transparent;
-  box-shadow: none;
-  border: none;
-  border-radius: 0;
-  padding: 12px 4px;
-  text-align: left;
-  font-family: inherit;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--p-ink);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-}
-.pqrsdf-portal .pq-acc-btn:hover { color: var(--p-vino); }
-.pqrsdf-portal .pq-acc-ico { font-size: 1.15rem; color: var(--p-blue); flex-shrink: 0; }
-.pqrsdf-portal .pq-acc-body {
-  display: none;
-  padding: 0 4px 12px;
-  font-size: 0.86rem;
-  color: var(--p-ink-soft);
-  max-width: 78ch;
-}
-.pqrsdf-portal .pq-acc-item.is-open .pq-acc-body { display: block; }
-.pqrsdf-portal .pq-tag {
-  display: inline-block;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--p-vino);
-  margin-right: 6px;
-}
-.pqrsdf-portal .pq-hidden { display: none !important; }
-
-@media (max-width: 760px) {
-  .pqrsdf-portal .pq-flip-row-4,
-  .pqrsdf-portal .pq-flip-row-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 100%; }
-  .pqrsdf-portal .pq-states-list { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 520px) {
-  .pqrsdf-portal { padding: 6px 10px 14px; }
-  .pqrsdf-portal .pq-flip-row-4,
-  .pqrsdf-portal .pq-flip-row-3 { grid-template-columns: 1fr; }
-  .pqrsdf-portal .pq-flip { height: 112px; }
-  .pqrsdf-portal .pq-meta-grid,
-  .pqrsdf-portal .pq-progress-steps { grid-template-columns: 1fr; gap: 8px; }
-  .pqrsdf-portal .pq-pstep { text-align: left; padding-top: 0; padding-left: 22px; }
-  .pqrsdf-portal .pq-pstep::before { display: none; }
-  .pqrsdf-portal .pq-pstep::after { left: 0; top: 3px; transform: none; }
-  .pqrsdf-portal .pq-search-line { max-width: 100%; }
-}
-</style>
-
-<div class="pq-wrap">
-
-  <!-- VISTA 1: INICIO -->
-  <section id="pq-view-inicio" class="pq-view is-active">
-    <img class="pq-banner-img" src="https://tolima.gov.co/images/pqrs/pqrs/Banner_pqrs.png" alt="Sistema de PQRSDF de la Gobernación del Tolima">
-
-    <div class="pq-action-bar">
-      <div class="pq-cta-group">
-        <a class="pq-btn-solid" href="https://tolima.gov.co/index.php?option=com_rsform&amp;view=rsform&amp;formId=87" target="_top">Realice su PQRSF →</a>
-        <a class="pq-btn-outline" href="#consulta" data-pq-view="consulta">Consultar Radicado</a>
-      </div>
-      <div class="pq-quick-links">
-        <a class="pq-qlink" href="https://tolima.gov.co/denuncie" target="_top">Denunciar</a>
-        <a class="pq-qlink" href="https://tolima.gov.co/secretarias/" target="_top">Dependencias</a>
-        <a class="pq-qlink" href="#instructivo" data-pq-view="instructivo">Instructivo</a>
-        <a class="pq-qlink" href="#respuestas" data-pq-view="respuestas">Respuestas Públicas</a>
-        <a class="pq-qlink" href="#faq" data-pq-view="faq">Preguntas Frecuentes</a>
-      </div>
-    </div>
-
-    <div class="pq-types-head">
-      <h2>¿Qué es una PQRSDF?</h2>
-      <span>Pase el cursor o toque para ver el plazo</span>
-    </div>
-
-    <div class="pq-flip-row-4">
-      <div class="pq-flip" tabindex="0">
-        <div class="pq-flip-inner">
-          <div class="pq-flip-front pq-tone-azul">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            <h3>Petición</h3>
-            <span class="pq-flip-hint">Ver detalle ↻</span>
-          </div>
-          <div class="pq-flip-back">
-            <p>Solicitudes respetuosas de interés general o particular para pronta resolución.</p>
-            <div class="pq-flip-foot">
-              <span class="pq-flip-plazo">15–30 días hábiles</span>
-              <a class="pq-flip-go" href="https://tolima.gov.co/index.php?option=com_rsform&amp;view=rsform&amp;formId=87" target="_top">Radicar →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="pq-flip" tabindex="0">
-        <div class="pq-flip-inner">
-          <div class="pq-flip-front pq-tone-indigo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <h3>Solicitud de Información</h3>
-            <span class="pq-flip-hint">Ver detalle ↻</span>
-          </div>
-          <div class="pq-flip-back">
-            <p>Acceso a registros, datos o documentos públicos sin reserva legal.</p>
-            <div class="pq-flip-foot">
-              <span class="pq-flip-plazo">10 días hábiles</span>
-              <a class="pq-flip-go" href="https://tolima.gov.co/index.php?option=com_rsform&amp;view=rsform&amp;formId=87" target="_top">Radicar →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="pq-flip" tabindex="0">
-        <div class="pq-flip-inner">
-          <div class="pq-flip-front pq-tone-vino">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            <h3>Queja</h3>
-            <span class="pq-flip-hint">Ver detalle ↻</span>
-          </div>
-          <div class="pq-flip-back">
-            <p>Inconformidad por conducta irregular de un servidor público.</p>
-            <div class="pq-flip-foot">
-              <span class="pq-flip-plazo">15 días hábiles</span>
-              <a class="pq-flip-go" href="https://tolima.gov.co/index.php?option=com_rsform&amp;view=rsform&amp;formId=87" target="_top">Radicar →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="pq-flip" tabindex="0">
-        <div class="pq-flip-inner">
-          <div class="pq-flip-front pq-tone-terracota">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><line x1="12" y1="11" x2="12" y2="15"/><circle cx="12" cy="18" r="0.6" fill="currentColor"/></svg>
-            <h3>Reclamo</h3>
-            <span class="pq-flip-hint">Ver detalle ↻</span>
-          </div>
-          <div class="pq-flip-back">
-            <p>Exigencia de solución por prestación indebida o falta de atención.</p>
-            <div class="pq-flip-foot">
-              <span class="pq-flip-plazo">15 días hábiles</span>
-              <a class="pq-flip-go" href="https://tolima.gov.co/index.php?option=com_rsform&amp;view=rsform&amp;formId=87" target="_top">Radicar →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pq-flip-row-3">
-      <div class="pq-flip" tabindex="0">
-        <div class="pq-flip-inner">
-          <div class="pq-flip-front pq-tone-carbon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.6" fill="currentColor"/></svg>
-            <h3>Denuncia</h3>
-            <span class="pq-flip-hint">Ver detalle ↻</span>
-          </div>
-          <div class="pq-flip-back">
-            <p>Aviso sobre posible delito o falta disciplinaria (permite anonimato).</p>
-            <div class="pq-flip-foot">
-              <span class="pq-flip-plazo">15 días hábiles</span>
-              <a class="pq-flip-go" href="https://tolima.gov.co/denuncie" target="_top">Denunciar →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="pq-flip" tabindex="0">
-        <div class="pq-flip-inner">
-          <div class="pq-flip-front pq-tone-pizarra">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
-            <h3>Sugerencia</h3>
-            <span class="pq-flip-hint">Ver detalle ↻</span>
-          </div>
-          <div class="pq-flip-back">
-            <p>Propuesta ciudadana para mejorar los servicios o la gestión pública.</p>
-            <div class="pq-flip-foot">
-              <span class="pq-flip-plazo">15 días hábiles</span>
-              <a class="pq-flip-go" href="https://tolima.gov.co/index.php?option=com_rsform&amp;view=rsform&amp;formId=87" target="_top">Radicar →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="pq-flip" tabindex="0">
-        <div class="pq-flip-inner">
-          <div class="pq-flip-front pq-tone-bosque">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
-            <h3>Felicitación</h3>
-            <span class="pq-flip-hint">Ver detalle ↻</span>
-          </div>
-          <div class="pq-flip-back">
-            <p>Reconocimiento por la buena atención, servicio o gestión institucional.</p>
-            <div class="pq-flip-foot">
-              <span class="pq-flip-plazo">Registro directo</span>
-              <a class="pq-flip-go" href="https://tolima.gov.co/index.php?option=com_rsform&amp;view=rsform&amp;formId=87" target="_top">Enviar →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pq-mini-foot">
-      <span><strong>contactenos@tolima.gov.co</strong></span>
-      <span>·</span>
-      <span>Cra. 3 entre Calles 10 y 11, Piso 1, Ibagué</span>
-      <span>·</span>
-      <span><strong>Horario:</strong> 7:00 a.m. – 4:00 p.m. (Decreto 0043)</span>
-    </div>
-  </section>
-
-  <!-- VISTA 2: CONSULTA RADICADO -->
-  <section id="pq-view-consulta" class="pq-view">
-    <div class="pq-subnav">
-      <a class="pq-back" href="#inicio" data-pq-view="inicio">← Inicio</a>
-      <div class="pq-sublinks">
-        <a class="pq-sublink is-active" href="#consulta" data-pq-view="consulta">Consulta Radicado</a>
-        <a class="pq-sublink" href="#instructivo" data-pq-view="instructivo">Instructivo</a>
-        <a class="pq-sublink" href="#respuestas" data-pq-view="respuestas">Respuestas Públicas</a>
-        <a class="pq-sublink" href="#faq" data-pq-view="faq">Preguntas Frecuentes</a>
-      </div>
-    </div>
-
-    <div class="pq-view-head">
-      <div>
-        <h2>Consulta de Radicado PQRSDF</h2>
-        <p>Ingrese su número de radicado exacto para verificar el estado, la dependencia y la fecha límite.</p>
-      </div>
-    </div>
-
-    <form id="pq-search-form" class="pq-lookup-form" novalidate>
-      <input
-        type="text"
-        id="pq-radicado-input"
-        class="pq-lookup-input"
-        placeholder="Ej: PQRSDF-20261001-140446-636"
-        autocomplete="off"
-        spellcheck="false"
-        aria-label="Número de radicado PQRSDF">
-      <button type="submit" id="pq-lookup-submit" class="pq-lookup-btn">Consultar</button>
-      <p class="pq-lookup-hint">Por protección de datos (Ley 1581 de 2012), solo se muestra el registro exacto correspondiente al radicado ingresado.</p>
-    </form>
-
-    <div id="pq-lookup-output" aria-live="polite"></div>
-  </section>
-
-  <!-- VISTA 3: INSTRUCTIVO CIUDADANO -->
-  <section id="pq-view-instructivo" class="pq-view">
-    <div class="pq-subnav">
-      <a class="pq-back" href="#inicio" data-pq-view="inicio">← Inicio</a>
-      <div class="pq-sublinks">
-        <a class="pq-sublink" href="#consulta" data-pq-view="consulta">Consulta Radicado</a>
-        <a class="pq-sublink is-active" href="#instructivo" data-pq-view="instructivo">Instructivo</a>
-        <a class="pq-sublink" href="#respuestas" data-pq-view="respuestas">Respuestas Públicas</a>
-        <a class="pq-sublink" href="#faq" data-pq-view="faq">Preguntas Frecuentes</a>
-      </div>
-    </div>
-
-    <div class="pq-view-head">
-      <div>
-        <h2>Instructivo Ciudadano PQRSDF</h2>
-        <p>Guía de radicación, definiciones PRO-MC-002, tiempos legales y estados oficiales.</p>
-      </div>
-      <input type="search" id="pq-inst-search" class="pq-search-line" placeholder="Buscar trámite, concepto o plazo...">
-    </div>
-
-    <div class="pq-text-tabs" id="pq-inst-nav">
-      <button type="button" class="pq-text-tab is-active" data-inst-target="pq-inst-radicacion">1. Cómo radicar</button>
-      <button type="button" class="pq-text-tab" data-inst-target="pq-inst-conceptos">2. Definiciones</button>
-      <button type="button" class="pq-text-tab" data-inst-target="pq-inst-tiempos">3. Tiempos de respuesta</button>
-      <button type="button" class="pq-text-tab" data-inst-target="pq-inst-estados">4. Trazabilidad y estados</button>
-    </div>
-
-    <div id="pq-inst-radicacion" class="pq-inst-sec is-active pq-inst-searchable-sec">
-      <h3>Paso a paso para radicar</h3>
-      <div class="pq-step-row pq-inst-item">
-        <span class="pq-step-num">01</span>
-        <div>
-          <h4>Acceso al formulario</h4>
-          <p>Haga clic en <strong>Realice su PQRSF</strong> en la vista de inicio.</p>
-        </div>
-      </div>
-      <div class="pq-step-row pq-inst-item">
-        <span class="pq-step-num">02</span>
-        <div>
-          <h4>Diligenciamiento</h4>
-          <p>Complete sus datos (o elija anónimo en denuncias) y seleccione la Dependencia competente.</p>
-        </div>
-      </div>
-      <div class="pq-step-row pq-inst-item">
-        <span class="pq-step-num">03</span>
-        <div>
-          <h4>Radicado oficial</h4>
-          <p>El sistema envía a su correo un código único (Ej: PQRSDF-20260508...) para consultar el trámite.</p>
-        </div>
-      </div>
-      <div class="pq-legal-note pq-inst-item">
-        <strong>Horario de radicación (Decreto 0043):</strong> Jornada continua de 7:00 a.m. a 4:00 p.m. Solicitudes fuera de este horario se radican el siguiente día hábil.
-      </div>
-    </div>
-
-    <div id="pq-inst-conceptos" class="pq-inst-sec pq-inst-searchable-sec">
-      <h3>Definiciones (PRO-MC-002)</h3>
-      <div class="pq-acc-list">
-        <div class="pq-acc-item pq-inst-item">
-          <button type="button" class="pq-acc-btn" aria-expanded="false">
-            <span>Diferencia entre Petición, Queja, Reclamo y Denuncia</span>
-            <span class="pq-acc-ico">+</span>
-          </button>
-          <div class="pq-acc-body">
-            <p><span class="pq-tag">Petición</span> Solicitud respetuosa de interés general o particular.</p>
-            <p><span class="pq-tag">Queja</span> Inconformidad por conducta irregular de un servidor público.</p>
-            <p><span class="pq-tag">Reclamo</span> Exigir solución por ineficiencia en la prestación de un servicio.</p>
-            <p><span class="pq-tag">Denuncia</span> Puesta en conocimiento sobre posibles actos de corrupción o faltas disciplinarias.</p>
-          </div>
-        </div>
-        <div class="pq-acc-item pq-inst-item">
-          <button type="button" class="pq-acc-btn" aria-expanded="false">
-            <span>Usuario, Grupo de Valor y Grupo de Interés</span>
-            <span class="pq-acc-ico">+</span>
-          </button>
-          <div class="pq-acc-body">
-            <p><span class="pq-tag">Usuario</span> Persona natural o jurídica que recibe un servicio.</p>
-            <p><span class="pq-tag">Grupo de Valor</span> Destinatarios directos de los resultados institucionales.</p>
-            <p><span class="pq-tag">Grupo de Interés</span> Actores que hacen seguimiento a la gestión y presupuesto.</p>
-          </div>
-        </div>
-        <div class="pq-acc-item pq-inst-item">
-          <button type="button" class="pq-acc-btn" aria-expanded="false">
-            <span>¿Qué es la Trazabilidad Digital?</span>
-            <span class="pq-acc-ico">+</span>
-          </button>
-          <div class="pq-acc-body">
-            <p>Seguimiento en tiempo real de la solicitud desde su ingreso hasta su archivo definitivo.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="pq-inst-tiempos" class="pq-inst-sec pq-inst-searchable-sec">
-      <h3>Tiempos de Respuesta (Ley 1755 de 2015)</h3>
-      <table class="pq-table pq-inst-item">
-        <thead>
-          <tr><th>Tipo de Solicitud</th><th>Plazo Legal</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Solicitud de Información y Documentos</td><td><strong>10 días hábiles</strong></td></tr>
-          <tr><td>Peticiones, Quejas, Reclamos y Denuncias</td><td><strong>15 días hábiles</strong></td></tr>
-          <tr><td>Consultas (Conceptos jurídicos o técnicos)</td><td><strong>30 días hábiles</strong></td></tr>
-        </tbody>
-      </table>
-      <p class="pq-inst-item" style="font-size: 0.8rem; color: var(--p-muted);">* Días hábiles: no incluye sábados, domingos ni festivos.</p>
-    </div>
-
-    <div id="pq-inst-estados" class="pq-inst-sec pq-inst-searchable-sec">
-      <h3>Estados Oficiales del Trámite</h3>
-      <div class="pq-states-list">
-        <div class="pq-state-row pq-inst-item">
-          <span class="pq-state-dot"></span>
-          <div><h4>1. Recibido</h4><p>Ingreso de la solicitud al sistema.</p></div>
-        </div>
-        <div class="pq-state-row pq-inst-item">
-          <span class="pq-state-dot"></span>
-          <div><h4>2. En Trámite</h4><p>Asignada a la dependencia competente.</p></div>
-        </div>
-        <div class="pq-state-row pq-inst-item">
-          <span class="pq-state-dot d-gold"></span>
-          <div><h4>3. En Revisión</h4><p>Respuesta proyectada en validación y firma.</p></div>
-        </div>
-        <div class="pq-state-row pq-inst-item">
-          <span class="pq-state-dot d-vino"></span>
-          <div><h4>4. Requerimiento al Ciudadano</h4><p>Tiempo pausado hasta completar información.</p></div>
-        </div>
-        <div class="pq-state-row pq-inst-item">
-          <span class="pq-state-dot"></span>
-          <div><h4>5. Trasladado (Legal)</h4><p>Remitida por competencia a otra entidad.</p></div>
-        </div>
-        <div class="pq-state-row pq-inst-item">
-          <span class="pq-state-dot d-green"></span>
-          <div><h4>6. Resuelto</h4><p>Respuesta de fondo emitida al ciudadano.</p></div>
-        </div>
-        <div class="pq-state-row pq-inst-item">
-          <span class="pq-state-dot d-gray"></span>
-          <div><h4>7. Cerrado</h4><p>Notificación efectiva y archivo definitivo.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VISTA 4: RESPUESTAS PÚBLICAS -->
-  <section id="pq-view-respuestas" class="pq-view">
-    <div class="pq-subnav">
-      <a class="pq-back" href="#inicio" data-pq-view="inicio">← Inicio</a>
-      <div class="pq-sublinks">
-        <a class="pq-sublink" href="#consulta" data-pq-view="consulta">Consulta Radicado</a>
-        <a class="pq-sublink" href="#instructivo" data-pq-view="instructivo">Instructivo</a>
-        <a class="pq-sublink is-active" href="#respuestas" data-pq-view="respuestas">Respuestas Públicas</a>
-        <a class="pq-sublink" href="#faq" data-pq-view="faq">Preguntas Frecuentes</a>
-      </div>
-    </div>
-
-    <div class="pq-view-head">
-      <div>
-        <h2>Respuestas a Denuncias y Quejas Anónimas</h2>
-        <p>Publicación oficial durante 5 días hábiles cuando no hay datos de contacto (CPACA, Art. 69).</p>
-      </div>
-      <a class="pq-btn-outline" href="https://drive.google.com/embeddedfolderview?id=1qlaVWlwpIio_aRlRtA47_25PWj1gumUQ#grid" target="_blank" rel="noopener noreferrer">Abrir carpeta ↗</a>
-    </div>
-
-    <div class="pq-frame-shell">
-      <iframe
-        id="pq-frame-respuestas"
-        title="Carpeta de respuestas públicas a denuncias y quejas anónimas"
-        data-src="https://drive.google.com/embeddedfolderview?id=1qlaVWlwpIio_aRlRtA47_25PWj1gumUQ#grid"
-        style="height: 410px;">
-      </iframe>
-    </div>
-  </section>
-
-  <!-- VISTA 5: PREGUNTAS FRECUENTES -->
-  <section id="pq-view-faq" class="pq-view">
-    <div class="pq-subnav">
-      <a class="pq-back" href="#inicio" data-pq-view="inicio">← Inicio</a>
-      <div class="pq-sublinks">
-        <a class="pq-sublink" href="#consulta" data-pq-view="consulta">Consulta Radicado</a>
-        <a class="pq-sublink" href="#instructivo" data-pq-view="instructivo">Instructivo</a>
-        <a class="pq-sublink" href="#respuestas" data-pq-view="respuestas">Respuestas Públicas</a>
-        <a class="pq-sublink is-active" href="#faq" data-pq-view="faq">Preguntas Frecuentes</a>
-      </div>
-    </div>
-
-    <div class="pq-view-head">
-      <div>
-        <h2>Preguntas Frecuentes</h2>
-        <p>Respuestas rápidas sobre radicación, adjuntos, seguimiento y datos personales.</p>
-      </div>
-      <input type="search" id="pq-faq-search" class="pq-search-line" placeholder="Buscar pregunta...">
-    </div>
-
-    <div class="pq-text-tabs" id="pq-faq-tabs">
-      <button type="button" class="pq-text-tab is-active" data-filter="all">Todas</button>
-      <button type="button" class="pq-text-tab" data-filter="general">General</button>
-      <button type="button" class="pq-text-tab" data-filter="envio">Envío y Formulario</button>
-      <button type="button" class="pq-text-tab" data-filter="seguimiento">Seguimiento</button>
-      <button type="button" class="pq-text-tab" data-filter="accesibilidad">Accesibilidad</button>
-    </div>
-
-    <div class="pq-acc-list" id="pq-faq-list">
-      <div class="pq-acc-item" data-category="general">
-        <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿Qué significa PQRSDF?</span><span class="pq-acc-ico">+</span></button>
-        <div class="pq-acc-body"><p>Sigla para Peticiones, Quejas, Reclamos, Sugerencias, Denuncias y Felicitaciones ante la Gobernación del Tolima.</p></div>
-      </div>
-      <div class="pq-acc-item" data-category="seguimiento">
-        <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿Qué pasa después de enviar mi solicitud?</span><span class="pq-acc-ico">+</span></button>
-        <div class="pq-acc-body"><p>Recibirá un correo automático con su número de radicado oficial y fecha límite para hacer seguimiento.</p></div>
-      </div>
-      <div class="pq-acc-item" data-category="general">
-        <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿Puedo presentar una queja o denuncia anónima?</span><span class="pq-acc-ico">+</span></button>
-        <div class="pq-acc-body"><p>Sí, al marcar la opción anónima en el formulario se deshabilitan los campos de datos personales.</p></div>
-      </div>
-      <div class="pq-acc-item" data-category="envio">
-        <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿Puedo adjuntar archivos?</span><span class="pq-acc-ico">+</span></button>
-        <div class="pq-acc-body"><p>Sí, hasta 5 archivos (máx. 5 MB cada uno) en formato .pdf, .jpg, .jpeg, .png o documento.</p></div>
-      </div>
-      <div class="pq-acc-item" data-category="seguimiento">
-        <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿Cómo consulto el estado de mi solicitud?</span><span class="pq-acc-ico">+</span></button>
-        <div class="pq-acc-body"><p>Ingrese a la sección <strong>Consultar Radicado</strong> e introduzca su número de radicado completo.</p></div>
-      </div>
-      <div class="pq-acc-item" data-category="envio">
-        <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿El formulario avisa si falta un campo o hay error?</span><span class="pq-acc-ico">+</span></button>
-        <div class="pq-acc-body"><p>Sí, valida campos obligatorios y formato de correo electrónico antes de enviar.</p></div>
-      </div>
-      <div class="pq-acc-item" data-category="accesibilidad">
-        <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿Funciona desde celular y con solo teclado?</span><span class="pq-acc-ico">+</span></button>
-        <div class="pq-acc-body"><p>Sí, el portal es adaptable (responsive) y navegable con teclado mediante Tab y Enter.</p></div>
-      </div>
-      <div class="pq-acc-item" data-category="general">
-        <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿Qué hacen con mis datos personales?</span><span class="pq-acc-ico">+</span></button>
-        <div class="pq-acc-body"><p>Son tratados conforme a la política de protección de datos de la entidad (Ley 1581 de 2012).</p></div>
-      </div>
-    </div>
-  </section>
-
-</div>
-
-<script>
-(function () {
-  var root = document.getElementById('pqrsdf-portal-root');
-  if (!root) return;
-
-  var CONSULTA_API_URL = 'https://script.google.com/macros/s/AKfycbwxAJJfZuzqaEpSF8_iePMsde_rFYKPRruysiDlC58o4zgMlc_twhMsM3gGXB2PDr4L/exec';
-  var validViews = ['inicio', 'consulta', 'instructivo', 'respuestas', 'faq'];
-
-  function loadLazyIframe(viewName) {
-    if (viewName !== 'respuestas') return;
-    var frame = root.querySelector('#pq-frame-respuestas');
-    if (frame && !frame.getAttribute('src') && frame.getAttribute('data-src')) {
-      frame.setAttribute('src', frame.getAttribute('data-src'));
-    }
-  }
-
-  function activateView(viewName, updateHash) {
-    if (validViews.indexOf(viewName) === -1) viewName = 'inicio';
-
-    root.querySelectorAll('.pq-view').forEach(function (sec) {
-      sec.classList.toggle('is-active', sec.id === 'pq-view-' + viewName);
-    });
-
-    loadLazyIframe(viewName);
-
-    if (updateHash && window.history && window.history.replaceState) {
-      window.history.replaceState(null, '', '#' + viewName);
+  <style>
+    .pqrsdf-portal {
+      --p-canvas: #ffffff;
+      --p-paper: #ffffff;
+      --p-soft: #f8f9fa;
+      --p-ink: #181a1f;
+      --p-ink-soft: #434852;
+      --p-muted: #686d78;
+      --p-blue: #2b6cb0;
+      --p-blue-sky: #3d86c6;
+      --p-vino: #7A192D;
+      --p-gold: #b88924;
+      --p-rule: rgba(24, 26, 31, 0.11);
+      --p-rule-soft: rgba(24, 26, 31, 0.06);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+      color: var(--p-ink);
+      background: var(--p-canvas);
+      line-height: 1.55;
+      padding: 10px 18px 18px 14px;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      border-radius: 14px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+    .pqrsdf-portal *,
+    .pqrsdf-portal *::before,
+    .pqrsdf-portal *::after {
+      box-sizing: border-box;
+    }
 
-  root.querySelectorAll('[data-pq-view]').forEach(function (el) {
-    el.addEventListener('click', function (e) {
-      e.preventDefault();
-      activateView(el.getAttribute('data-pq-view'), true);
-    });
-  });
+    .pqrsdf-portal a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-  root.querySelectorAll('.pq-flip').forEach(function (card) {
-    card.addEventListener('click', function (e) {
-      if (e.target.closest('a')) return;
-      card.classList.toggle('is-flipped');
-    });
-    card.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        if (document.activeElement && document.activeElement.tagName === 'A') return;
-        e.preventDefault();
-        card.classList.toggle('is-flipped');
+    .pqrsdf-portal .pq-wrap {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .pqrsdf-portal .pq-view {
+      display: none;
+      animation: pqReveal 0.28s ease-out;
+    }
+
+    .pqrsdf-portal .pq-view.is-active {
+      display: block;
+    }
+
+    @keyframes pqReveal {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
       }
-    });
-  });
 
-  root.querySelectorAll('.pq-acc-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var item = btn.closest('.pq-acc-item');
-      var container = item.parentElement;
-      var willOpen = !item.classList.contains('is-open');
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-      container.querySelectorAll('.pq-acc-item').forEach(function (other) {
-        other.classList.remove('is-open');
-        var ob = other.querySelector('.pq-acc-btn');
-        var oi = other.querySelector('.pq-acc-ico');
-        if (ob) ob.setAttribute('aria-expanded', 'false');
-        if (oi) oi.textContent = '+';
+    /* Barra mínima textual solo en vistas internas */
+    .pqrsdf-portal .pq-subnav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--p-rule);
+    }
+
+    .pqrsdf-portal .pq-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--p-ink);
+      transition: color 0.18s;
+    }
+
+    .pqrsdf-portal .pq-back:hover {
+      color: var(--p-vino);
+    }
+
+    .pqrsdf-portal .pq-sublinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .pqrsdf-portal .pq-sublink {
+      position: relative;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--p-muted);
+      padding: 4px 0;
+      transition: color 0.18s;
+    }
+
+    .pqrsdf-portal .pq-sublink:hover {
+      color: var(--p-ink);
+    }
+
+    .pqrsdf-portal .pq-sublink.is-active {
+      color: var(--p-vino);
+      font-weight: 600;
+    }
+
+    .pqrsdf-portal .pq-sublink.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--p-vino);
+    }
+
+    /* Banner oficial sin caja alrededor */
+    .pqrsdf-portal .pq-banner {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(24, 26, 31, 0.08);
+    }
+
+    .pqrsdf-portal .pq-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Composición asimétrica superior */
+    .pqrsdf-portal .pq-hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--p-rule);
+      margin-bottom: 20px;
+    }
+
+    .pqrsdf-portal .pq-hero-split > * {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .pqrsdf-portal .pq-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--p-vino);
+      margin-bottom: 6px;
+    }
+
+    .pqrsdf-portal .pq-hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--p-ink);
+    }
+
+    .pqrsdf-portal .pq-hero-lead {
+      margin: 0 0 18px;
+      font-size: 0.95rem;
+      color: var(--p-ink-soft);
+      max-width: 48ch;
+    }
+
+    .pqrsdf-portal .pq-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .pqrsdf-portal .pq-btn-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: var(--p-ink);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .pqrsdf-portal .pq-btn-solid:hover {
+      background: var(--p-vino);
+      transform: translateY(-1px);
+    }
+
+    .pqrsdf-portal .pq-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(24, 26, 31, 0.26);
+      background: transparent;
+      color: var(--p-ink);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+
+    .pqrsdf-portal .pq-btn-outline:hover {
+      border-color: var(--p-blue);
+      color: var(--p-blue);
+      background: rgba(43, 108, 176, 0.05);
+    }
+
+    /* Índice editorial abierto (sin cajas) */
+    .pqrsdf-portal .pq-index-list {
+      border-top: 1px solid var(--p-rule);
+    }
+
+    .pqrsdf-portal .pq-index-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--p-rule);
+      transition: border-color 0.2s ease;
+    }
+
+    .pqrsdf-portal .pq-index-item > div {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .pqrsdf-portal .pq-index-item:hover {
+      border-bottom-color: var(--p-ink);
+    }
+
+    .pqrsdf-portal .pq-index-item:hover strong {
+      color: var(--p-vino);
+    }
+
+    .pqrsdf-portal .pq-index-item strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--p-ink);
+    }
+
+    .pqrsdf-portal .pq-index-item span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--p-muted);
+    }
+
+    .pqrsdf-portal .pq-index-arrow {
+      font-size: 1.05rem;
+      color: var(--p-blue);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .pqrsdf-portal .pq-index-item:hover .pq-index-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Encabezado de tipologías */
+    .pqrsdf-portal .pq-section-intro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .pqrsdf-portal .pq-section-intro h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--p-ink);
+    }
+
+    .pqrsdf-portal .pq-section-intro p {
+      margin: 0;
+      max-width: 56ch;
+      font-size: 0.92rem;
+      color: var(--p-muted);
+    }
+
+    /* 7 Flip-Cards dinámicas rediseñadas (Grid a prueba de huérfanas) */
+    .pqrsdf-portal .pq-flip-row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .pqrsdf-portal .pq-flip-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 75%;
+      margin: 0 auto;
+    }
+
+    .pqrsdf-portal .pq-flip {
+      width: 100%;
+      height: 188px;
+      perspective: 1100px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .pqrsdf-portal .pq-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 16px;
+    }
+
+    .pqrsdf-portal .pq-flip:hover .pq-flip-inner,
+    .pqrsdf-portal .pq-flip:focus-visible .pq-flip-inner,
+    .pqrsdf-portal .pq-flip.is-flipped .pq-flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .pqrsdf-portal .pq-flip:focus-visible {
+      outline: 2px solid var(--p-blue);
+      outline-offset: 4px;
+      border-radius: 16px;
+    }
+
+    .pqrsdf-portal .pq-flip-front,
+    .pqrsdf-portal .pq-flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .pqrsdf-portal .pq-flip-front {
+      color: #ffffff;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      box-shadow: 0 10px 22px rgba(24, 26, 31, 0.12);
+    }
+
+    .pqrsdf-portal .pq-flip-watermark {
+      position: absolute;
+      right: 10px;
+      bottom: -12px;
+      font-size: 5.6rem;
+      font-weight: 800;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .pqrsdf-portal .pq-flip-front svg {
+      width: 38px;
+      height: 38px;
+      margin-bottom: 4px;
+      opacity: 0.94;
+    }
+
+    .pqrsdf-portal .pq-flip-front h3 {
+      margin: 0 0 2px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .pqrsdf-portal .pq-flip-hint {
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    /* Paleta madura armonizada con el banner e institucional */
+    .pqrsdf-portal .pq-tone-carbon {
+      background: #1d2025;
+      --accent: #1d2025;
+    }
+
+    .pqrsdf-portal .pq-tone-azul {
+      background: #1e4b7a;
+      --accent: #1e4b7a;
+    }
+
+    .pqrsdf-portal .pq-tone-vino {
+      background: #6b1627;
+      --accent: #6b1627;
+    }
+
+    .pqrsdf-portal .pq-tone-pizarra {
+      background: #334155;
+      --accent: #334155;
+    }
+
+    .pqrsdf-portal .pq-tone-terracota {
+      background: #8c4a27;
+      --accent: #8c4a27;
+    }
+
+    .pqrsdf-portal .pq-tone-indigo {
+      background: #37436b;
+      --accent: #37436b;
+    }
+
+    .pqrsdf-portal .pq-tone-bosque {
+      background: #21573c;
+      --accent: #21573c;
+    }
+
+    .pqrsdf-portal .pq-flip-back {
+      background: var(--p-paper);
+      color: var(--p-ink);
+      border: 1px solid var(--p-rule);
+      border-top: 4px solid var(--accent, var(--p-vino));
+      transform: rotateY(180deg);
+      justify-content: space-between;
+      padding: 14px;
+      box-shadow: 0 12px 26px rgba(24, 26, 31, 0.08);
+    }
+
+    .pqrsdf-portal .pq-flip-back h4 {
+      margin: 0 0 5px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--p-ink);
+    }
+
+    .pqrsdf-portal .pq-flip-back p {
+      margin: 0;
+      font-size: 0.79rem;
+      color: var(--p-ink-soft);
+      line-height: 1.4;
+    }
+
+    .pqrsdf-portal .pq-flip-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--p-rule-soft);
+      font-size: 0.74rem;
+    }
+
+    .pqrsdf-portal .pq-flip-plazo {
+      font-weight: 600;
+      color: var(--p-vino);
+    }
+
+    .pqrsdf-portal .pq-flip-go {
+      font-weight: 600;
+      color: var(--p-blue);
+    }
+
+    .pqrsdf-portal .pq-flip-go:hover {
+      text-decoration: underline;
+    }
+
+    /* Franja inferior abierta de 3 columnas (sin contenedores) */
+    .pqrsdf-portal .pq-footer-strip {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--p-rule);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .pqrsdf-portal .pq-strip-col {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .pqrsdf-portal .pq-strip-col h3 {
+      margin: 0 0 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--p-vino);
+    }
+
+    .pqrsdf-portal .pq-strip-col p {
+      margin: 0 0 5px;
+      font-size: 0.83rem;
+      color: var(--p-ink-soft);
+    }
+
+    .pqrsdf-portal .pq-text-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--p-blue);
+      border-bottom: 1px solid rgba(43, 108, 176, 0.35);
+      padding-bottom: 2px;
+    }
+
+    .pqrsdf-portal .pq-text-link:hover {
+      border-bottom-color: var(--p-blue);
+    }
+
+    /* Encabezado de vistas internas */
+    .pqrsdf-portal .pq-view-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .pqrsdf-portal .pq-view-head h2 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .pqrsdf-portal .pq-view-head p {
+      margin: 0;
+      color: var(--p-muted);
+      font-size: 0.94rem;
+      max-width: 60ch;
+    }
+
+    .pqrsdf-portal .pq-search-line {
+      width: 100%;
+      max-width: 340px;
+      padding: 10px 4px;
+      border: none;
+      border-bottom: 1.5px solid rgba(24, 26, 31, 0.24);
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--p-ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .pqrsdf-portal .pq-search-line:focus {
+      border-bottom-color: var(--p-vino);
+    }
+
+    /* Nota legal sobria y marco de iframes */
+    .pqrsdf-portal .pq-legal-note {
+      border-left: 3px solid var(--p-gold);
+      padding: 6px 0 6px 16px;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+      color: var(--p-ink-soft);
+      max-width: 78ch;
+    }
+
+    .pqrsdf-portal .pq-frame-shell {
+      width: 100%;
+      background: var(--p-paper);
+      border: 1px solid var(--p-rule);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .pqrsdf-portal .pq-frame-shell iframe {
+      display: block;
+      width: 100%;
+      border: 0;
+    }
+
+    /* Buscador nativo de radicado */
+    .pqrsdf-portal .pq-lookup-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      padding: 20px 0 24px;
+      border-top: 1px solid var(--p-rule);
+      border-bottom: 1px solid var(--p-rule);
+      margin-bottom: 24px;
+    }
+
+    .pqrsdf-portal .pq-lookup-input {
+      flex: 1 1 280px;
+      padding: 13px 18px;
+      border: 1px solid rgba(24, 26, 31, 0.2);
+      border-radius: 999px;
+      background: var(--p-soft);
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--p-ink);
+      letter-spacing: 0.02em;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    }
+
+    .pqrsdf-portal .pq-lookup-input:focus {
+      background: #ffffff;
+      border-color: var(--p-blue);
+      box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.14);
+    }
+
+    .pqrsdf-portal .pq-lookup-btn {
+      padding: 13px 26px;
+      border: none;
+      border-radius: 999px;
+      background: var(--p-ink);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, opacity 0.2s;
+    }
+
+    .pqrsdf-portal .pq-lookup-btn:hover {
+      background: var(--p-vino);
+    }
+
+    .pqrsdf-portal .pq-lookup-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .pqrsdf-portal .pq-lookup-hint {
+      width: 100%;
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--p-muted);
+    }
+
+    .pqrsdf-portal .pq-lookup-msg {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--p-soft);
+      border: 1px solid var(--p-rule);
+      font-size: 0.92rem;
+      color: var(--p-ink-soft);
+    }
+
+    .pqrsdf-portal .pq-lookup-msg.is-error {
+      border-left: 4px solid var(--p-vino);
+      background: #fdf6f7;
+      color: var(--p-vino);
+    }
+
+    .pqrsdf-portal .pq-lookup-msg.is-warn {
+      border-left: 4px solid var(--p-gold);
+      background: #fdfaf2;
+    }
+
+    .pqrsdf-portal .pq-res-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--p-rule);
+    }
+
+    .pqrsdf-portal .pq-res-code {
+      margin: 2px 0 0;
+      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--p-ink);
+    }
+
+    .pqrsdf-portal .pq-res-type {
+      font-size: 0.86rem;
+      color: var(--p-muted);
+      margin: 4px 0 0;
+    }
+
+    .pqrsdf-portal .pq-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: rgba(43, 108, 176, 0.1);
+      color: var(--p-blue);
+    }
+
+    .pqrsdf-portal .pq-status-pill.st-green {
+      background: rgba(33, 87, 60, 0.12);
+      color: #21573c;
+    }
+
+    .pqrsdf-portal .pq-status-pill.st-gold {
+      background: rgba(184, 137, 36, 0.16);
+      color: #8a6209;
+    }
+
+    .pqrsdf-portal .pq-status-pill.st-vino {
+      background: rgba(122, 25, 45, 0.12);
+      color: var(--p-vino);
+    }
+
+    .pqrsdf-portal .pq-status-pill.st-gray {
+      background: #eef1f5;
+      color: #475569;
+    }
+
+    /* Barra de progreso del ciclo de vida */
+    .pqrsdf-portal .pq-progress-wrap {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--p-rule);
+    }
+
+    .pqrsdf-portal .pq-progress-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .pqrsdf-portal .pq-pstep {
+      position: relative;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--p-muted);
+      padding-top: 22px;
+    }
+
+    .pqrsdf-portal .pq-pstep::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--p-rule);
+    }
+
+    .pqrsdf-portal .pq-pstep::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid rgba(24, 26, 31, 0.25);
+    }
+
+    .pqrsdf-portal .pq-pstep.is-done {
+      color: var(--p-ink);
+      font-weight: 500;
+    }
+
+    .pqrsdf-portal .pq-pstep.is-done::before {
+      background: var(--p-blue);
+    }
+
+    .pqrsdf-portal .pq-pstep.is-done::after {
+      background: var(--p-blue);
+      border-color: var(--p-blue);
+    }
+
+    .pqrsdf-portal .pq-pstep.is-current {
+      color: var(--p-vino);
+      font-weight: 700;
+    }
+
+    .pqrsdf-portal .pq-pstep.is-current::before {
+      background: var(--p-vino);
+    }
+
+    .pqrsdf-portal .pq-pstep.is-current::after {
+      background: var(--p-vino);
+      border-color: var(--p-vino);
+      box-shadow: 0 0 0 4px rgba(122, 25, 45, 0.15);
+    }
+
+    .pqrsdf-portal .pq-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--p-rule);
+    }
+
+    .pqrsdf-portal .pq-meta-grid > div {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .pqrsdf-portal .pq-meta-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--p-vino);
+      margin-bottom: 4px;
+    }
+
+    .pqrsdf-portal .pq-meta-val {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--p-ink);
+    }
+
+    .pqrsdf-portal .pq-privacy-foot {
+      margin: 14px 0 0;
+      font-size: 0.8rem;
+      color: var(--p-muted);
+    }
+
+    /* Pestañas textuales */
+    .pqrsdf-portal .pq-text-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      border-bottom: 1px solid var(--p-rule);
+      margin-bottom: 26px;
+    }
+
+    .pqrsdf-portal .pq-text-tab {
+      background: transparent;
+      box-shadow: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      padding: 10px 2px;
+      margin-bottom: -1px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--p-muted);
+      cursor: pointer;
+      transition: color 0.18s, border-color 0.18s;
+    }
+
+    .pqrsdf-portal .pq-text-tab:hover {
+      color: var(--p-ink);
+    }
+
+    .pqrsdf-portal .pq-text-tab.is-active {
+      color: var(--p-vino);
+      font-weight: 600;
+      border-bottom-color: var(--p-vino);
+    }
+
+    /* Contenido editorial del Instructivo */
+    .pqrsdf-portal .pq-inst-sec {
+      display: none;
+    }
+
+    .pqrsdf-portal .pq-inst-sec.is-active {
+      display: block;
+    }
+
+    .pqrsdf-portal .pq-inst-sec h3 {
+      margin: 0 0 18px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--p-ink);
+    }
+
+    .pqrsdf-portal .pq-step-row {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 16px;
+      padding: 18px 0;
+      border-top: 1px solid var(--p-rule);
+    }
+
+    .pqrsdf-portal .pq-step-row:last-of-type {
+      border-bottom: 1px solid var(--p-rule);
+      margin-bottom: 20px;
+    }
+
+    .pqrsdf-portal .pq-step-num {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--p-vino);
+      line-height: 1.2;
+    }
+
+    .pqrsdf-portal .pq-step-row h4 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      color: var(--p-ink);
+    }
+
+    .pqrsdf-portal .pq-step-row p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--p-ink-soft);
+    }
+
+    /* Tabla editorial de tiempos */
+    .pqrsdf-portal .pq-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+    }
+
+    .pqrsdf-portal .pq-table th,
+    .pqrsdf-portal .pq-table td {
+      text-align: left;
+      padding: 14px 10px;
+      border-bottom: 1px solid var(--p-rule);
+      font-size: 0.92rem;
+    }
+
+    .pqrsdf-portal .pq-table th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--p-vino);
+      border-bottom: 1.5px solid var(--p-ink);
+    }
+
+    .pqrsdf-portal .pq-table td strong {
+      color: var(--p-ink);
+    }
+
+    /* Lista editorial en 2 columnas para los 7 estados */
+    .pqrsdf-portal .pq-states-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 36px;
+      border-top: 1px solid var(--p-rule);
+    }
+
+    .pqrsdf-portal .pq-state-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--p-rule);
+    }
+
+    .pqrsdf-portal .pq-state-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+      background: var(--p-blue);
+    }
+
+    .pqrsdf-portal .pq-state-dot.d-gold {
+      background: var(--p-gold);
+    }
+
+    .pqrsdf-portal .pq-state-dot.d-vino {
+      background: var(--p-vino);
+    }
+
+    .pqrsdf-portal .pq-state-dot.d-green {
+      background: #21573c;
+    }
+
+    .pqrsdf-portal .pq-state-dot.d-gray {
+      background: #64748b;
+    }
+
+    .pqrsdf-portal .pq-state-row h4 {
+      margin: 0 0 3px;
+      font-size: 0.96rem;
+      color: var(--p-ink);
+    }
+
+    .pqrsdf-portal .pq-state-row p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--p-muted);
+    }
+
+    /* Acordeón abierto por líneas (Instructivo + FAQ) */
+    .pqrsdf-portal .pq-acc-list {
+      border-top: 1px solid var(--p-rule);
+    }
+
+    .pqrsdf-portal .pq-acc-item {
+      border-bottom: 1px solid var(--p-rule);
+    }
+
+    .pqrsdf-portal .pq-acc-btn {
+      width: 100%;
+      background: transparent;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 18px 4px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--p-ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    .pqrsdf-portal .pq-acc-btn:hover {
+      color: var(--p-vino);
+    }
+
+    .pqrsdf-portal .pq-acc-ico {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--p-blue);
+      flex-shrink: 0;
+    }
+
+    .pqrsdf-portal .pq-acc-body {
+      display: none;
+      padding: 0 4px 18px;
+      font-size: 0.92rem;
+      color: var(--p-ink-soft);
+      max-width: 78ch;
+    }
+
+    .pqrsdf-portal .pq-acc-item.is-open .pq-acc-body {
+      display: block;
+    }
+
+    .pqrsdf-portal .pq-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--p-vino);
+      margin-right: 6px;
+    }
+
+    .pqrsdf-portal .pq-hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 760px) {
+      .pqrsdf-portal .pq-hero-split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+      }
+
+      .pqrsdf-portal .pq-flip-row-4,
+      .pqrsdf-portal .pq-flip-row-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 100%;
+      }
+
+      .pqrsdf-portal .pq-footer-strip {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+      }
+
+      .pqrsdf-portal .pq-states-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .pqrsdf-portal {
+        padding: 10px 10px 22px;
+      }
+
+      .pqrsdf-portal .pq-flip-row-4,
+      .pqrsdf-portal .pq-flip-row-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .pqrsdf-portal .pq-flip {
+        height: 215px;
+      }
+
+      .pqrsdf-portal .pq-step-row {
+        grid-template-columns: 40px 1fr;
+        gap: 10px;
+      }
+
+      .pqrsdf-portal .pq-search-line {
+        max-width: 100%;
+      }
+
+      .pqrsdf-portal .pq-meta-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .pqrsdf-portal .pq-progress-steps {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .pqrsdf-portal .pq-pstep {
+        text-align: left;
+        padding-top: 0;
+        padding-left: 24px;
+      }
+
+      .pqrsdf-portal .pq-pstep::before {
+        display: none;
+      }
+
+      .pqrsdf-portal .pq-pstep::after {
+        left: 0;
+        top: 3px;
+        transform: none;
+      }
+    }
+  </style>
+
+  <div class="pq-wrap">
+
+    <!-- VISTA 1: INICIO -->
+    <section id="pq-view-inicio" class="pq-view is-active">
+      <div class="pq-banner">
+        <img src="https://tolima.gov.co/images/pqrs/pqrs/Banner_pqrs.png"
+          alt="Sistema de PQRSDF de la Gobernación del Tolima">
+      </div>
+
+      <div class="pq-hero-split">
+        <div>
+          <span class="pq-kicker">Gobernación del Tolima · Relacionamiento con el Ciudadano</span>
+          <h1 class="pq-hero-title">Atención y servicios a la ciudadanía</h1>
+          <p class="pq-hero-lead">Radique su solicitud, consulte el estado con su radicado y acceda a respuestas
+            públicas.</p>
+          <div class="pq-cta-row">
+            <a class="pq-btn-solid"
+              href="https://tolima.gov.co/index.php?option=com_rsform&amp;view=rsform&amp;formId=87"
+              target="_top">Realice su PQRSF →</a>
+            <a class="pq-btn-outline" href="#consulta" data-pq-view="consulta">Consulte el estado de su PQRSF</a>
+          </div>
+        </div>
+
+        <div class="pq-index-list">
+          <a class="pq-index-item" href="https://tolima.gov.co/denuncie" target="_top">
+            <div>
+              <strong>Realice su Denuncia</strong>
+              <span>Canal confidencial o anónimo</span>
+            </div>
+            <span class="pq-index-arrow">→</span>
+          </a>
+          <a class="pq-index-item" href="https://tolima.gov.co/secretarias/" target="_top">
+            <div>
+              <strong>Nuestras Dependencias</strong>
+              <span>Directorio de secretarías</span>
+            </div>
+            <span class="pq-index-arrow">→</span>
+          </a>
+          <a class="pq-index-item" href="#instructivo" data-pq-view="instructivo">
+            <div>
+              <strong>Instructivo Ciudadano PQRSDF</strong>
+              <span>Guía, plazos y estados</span>
+            </div>
+            <span class="pq-index-arrow">→</span>
+          </a>
+          <a class="pq-index-item" href="#respuestas" data-pq-view="respuestas">
+            <div>
+              <strong>Respuesta a Denuncias y Quejas Anónimas</strong>
+              <span>Notificaciones Art. 69 CPACA</span>
+            </div>
+            <span class="pq-index-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Sección Flip-Cards -->
+      <div class="pq-section-intro">
+        <div>
+          <span class="pq-kicker" style="margin-bottom: 4px;">¿Qué es una PQRSDF?</span>
+          <h2>Elija el tipo de solicitud según su necesidad</h2>
+        </div>
+        <p>Pase el cursor o toque cada tarjeta para ver su plazo.</p>
+      </div>
+
+      <div class="pq-flip-row-4">
+        <div class="pq-flip" tabindex="0">
+          <div class="pq-flip-inner">
+            <div class="pq-flip-front pq-tone-azul">
+              <span class="pq-flip-watermark">P</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              <div>
+                <h3>Petición</h3>
+                <span class="pq-flip-hint">Ver detalle ↻</span>
+              </div>
+            </div>
+            <div class="pq-flip-back">
+              <div>
+                <h4>Petición</h4>
+                <p>Solicitudes respetuosas de interés general o particular para pronta resolución.</p>
+              </div>
+              <div class="pq-flip-foot">
+                <span class="pq-flip-plazo">15–30 días hábiles</span>
+                <a class="pq-flip-go"
+                  href="https://tolima.gov.co/index.php?option=com_rsform&amp;view=rsform&amp;formId=87"
+                  target="_top">Radicar →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pq-flip" tabindex="0">
+          <div class="pq-flip-inner">
+            <div class="pq-flip-front pq-tone-indigo">
+              <span class="pq-flip-watermark">I</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <div>
+                <h3>Solicitud de Información</h3>
+                <span class="pq-flip-hint">Ver detalle ↻</span>
+              </div>
+            </div>
+            <div class="pq-flip-back">
+              <div>
+                <h4>Solicitud de Información</h4>
+                <p>Acceso a registros, datos o documentos públicos sin reserva legal.</p>
+              </div>
+              <div class="pq-flip-foot">
+                <span class="pq-flip-plazo">10 días hábiles</span>
+                <a class="pq-flip-go"
+                  href="https://tolima.gov.co/index.php?option=com_rsform&amp;view=rsform&amp;formId=87"
+                  target="_top">Radicar →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pq-flip" tabindex="0">
+          <div class="pq-flip-inner">
+            <div class="pq-flip-front pq-tone-vino">
+              <span class="pq-flip-watermark">Q</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              <div>
+                <h3>Queja</h3>
+                <span class="pq-flip-hint">Ver detalle ↻</span>
+              </div>
+            </div>
+            <div class="pq-flip-back">
+              <div>
+                <h4>Queja</h4>
+                <p>Inconformidad por conducta irregular de un servidor público.</p>
+              </div>
+              <div class="pq-flip-foot">
+                <span class="pq-flip-plazo">15 días hábiles</span>
+                <a class="pq-flip-go"
+                  href="https://tolima.gov.co/index.php?option=com_rsform&amp;view=rsform&amp;formId=87"
+                  target="_top">Radicar →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pq-flip" tabindex="0">
+          <div class="pq-flip-inner">
+            <div class="pq-flip-front pq-tone-terracota">
+              <span class="pq-flip-watermark">R</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                <rect x="8" y="2" width="8" height="4" rx="1" />
+                <line x1="12" y1="11" x2="12" y2="15" />
+                <circle cx="12" cy="18" r="0.6" fill="currentColor" />
+              </svg>
+              <div>
+                <h3>Reclamo</h3>
+                <span class="pq-flip-hint">Ver detalle ↻</span>
+              </div>
+            </div>
+            <div class="pq-flip-back">
+              <div>
+                <h4>Reclamo</h4>
+                <p>Exigencia de solución por prestación indebida o falta de atención.</p>
+              </div>
+              <div class="pq-flip-foot">
+                <span class="pq-flip-plazo">15 días hábiles</span>
+                <a class="pq-flip-go"
+                  href="https://tolima.gov.co/index.php?option=com_rsform&amp;view=rsform&amp;formId=87"
+                  target="_top">Radicar →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pq-flip-row-3">
+        <div class="pq-flip" tabindex="0">
+          <div class="pq-flip-inner">
+            <div class="pq-flip-front pq-tone-carbon">
+              <span class="pq-flip-watermark">D</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <circle cx="12" cy="16" r="0.6" fill="currentColor" />
+              </svg>
+              <div>
+                <h3>Denuncia</h3>
+                <span class="pq-flip-hint">Ver detalle ↻</span>
+              </div>
+            </div>
+            <div class="pq-flip-back">
+              <div>
+                <h4>Denuncia</h4>
+                <p>Aviso sobre posible delito o falta disciplinaria (permite anonimato).</p>
+              </div>
+              <div class="pq-flip-foot">
+                <span class="pq-flip-plazo">15 días hábiles</span>
+                <a class="pq-flip-go" href="https://tolima.gov.co/denuncie" target="_top">Denunciar →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pq-flip" tabindex="0">
+          <div class="pq-flip-inner">
+            <div class="pq-flip-front pq-tone-pizarra">
+              <span class="pq-flip-watermark">S</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M9 18h6" />
+                <path d="M10 22h4" />
+                <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" />
+              </svg>
+              <div>
+                <h3>Sugerencia</h3>
+                <span class="pq-flip-hint">Ver detalle ↻</span>
+              </div>
+            </div>
+            <div class="pq-flip-back">
+              <div>
+                <h4>Sugerencia</h4>
+                <p>Propuesta ciudadana para mejorar los servicios o la gestión pública.</p>
+              </div>
+              <div class="pq-flip-foot">
+                <span class="pq-flip-plazo">15 días hábiles</span>
+                <a class="pq-flip-go"
+                  href="https://tolima.gov.co/index.php?option=com_rsform&amp;view=rsform&amp;formId=87"
+                  target="_top">Radicar →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pq-flip" tabindex="0">
+          <div class="pq-flip-inner">
+            <div class="pq-flip-front pq-tone-bosque">
+              <span class="pq-flip-watermark">F</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z" />
+                <path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+              </svg>
+              <div>
+                <h3>Felicitación</h3>
+                <span class="pq-flip-hint">Ver detalle ↻</span>
+              </div>
+            </div>
+            <div class="pq-flip-back">
+              <div>
+                <h4>Felicitación</h4>
+                <p>Reconocimiento por la buena atención, servicio o gestión institucional.</p>
+              </div>
+              <div class="pq-flip-foot">
+                <span class="pq-flip-plazo">Registro directo</span>
+                <a class="pq-flip-go"
+                  href="https://tolima.gov.co/index.php?option=com_rsform&amp;view=rsform&amp;formId=87"
+                  target="_top">Enviar →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Franja inferior abierta (sin cajas) -->
+      <div class="pq-footer-strip">
+        <div class="pq-strip-col">
+          <h3>Canal Virtual</h3>
+          <p><strong>Portal:</strong> www.tolima.gov.co/pqrsdf</p>
+          <p><strong>Correo:</strong> contactenos@tolima.gov.co</p>
+        </div>
+        <div class="pq-strip-col">
+          <h3>Atención Presencial</h3>
+          <p>Cra. 3 entre Calles 10 y 11, Piso 1, Ibagué.</p>
+          <p>Jornada continua <strong>7:00 a.m. – 4:00 p.m.</strong> (Decreto 0043).</p>
+        </div>
+        <div class="pq-strip-col">
+          <h3>Centro de Ayuda</h3>
+          <p>Dudas sobre radicación, adjuntos y datos.</p>
+          <a class="pq-text-link" href="#faq" data-pq-view="faq">Preguntas Frecuentes →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: CONSULTA RADICADO -->
+    <section id="pq-view-consulta" class="pq-view">
+      <div class="pq-subnav">
+        <a class="pq-back" href="#inicio" data-pq-view="inicio">← Inicio</a>
+        <div class="pq-sublinks">
+          <a class="pq-sublink is-active" href="#consulta" data-pq-view="consulta">Consulta Radicado</a>
+          <a class="pq-sublink" href="#instructivo" data-pq-view="instructivo">Instructivo</a>
+          <a class="pq-sublink" href="#respuestas" data-pq-view="respuestas">Respuestas Públicas</a>
+          <a class="pq-sublink" href="#faq" data-pq-view="faq">Preguntas Frecuentes</a>
+        </div>
+      </div>
+
+      <div class="pq-view-head">
+        <div>
+          <h2>Consulta de Radicado PQRSDF</h2>
+          <p>Ingrese su número de radicado exacto para consultar estado, dependencia y fecha límite.</p>
+        </div>
+      </div>
+
+      <form id="pq-search-form" class="pq-lookup-form" novalidate>
+        <input type="text" id="pq-radicado-input" class="pq-lookup-input" placeholder="Ej: PQRSDF-20261001-140446-636"
+          autocomplete="off" spellcheck="false" aria-label="Número de radicado PQRSDF">
+        <button type="submit" id="pq-lookup-submit" class="pq-lookup-btn">Consultar</button>
+        <p class="pq-lookup-hint">Solo se muestra el registro exacto ingresado (Ley 1581 de 2012).</p>
+      </form>
+
+      <div id="pq-lookup-output" aria-live="polite"></div>
+    </section>
+
+    <!-- VISTA 3: INSTRUCTIVO CIUDADANO -->
+    <section id="pq-view-instructivo" class="pq-view">
+      <div class="pq-subnav">
+        <a class="pq-back" href="#inicio" data-pq-view="inicio">← Inicio</a>
+        <div class="pq-sublinks">
+          <a class="pq-sublink" href="#consulta" data-pq-view="consulta">Consulta Radicado</a>
+          <a class="pq-sublink is-active" href="#instructivo" data-pq-view="instructivo">Instructivo</a>
+          <a class="pq-sublink" href="#respuestas" data-pq-view="respuestas">Respuestas Públicas</a>
+          <a class="pq-sublink" href="#faq" data-pq-view="faq">Preguntas Frecuentes</a>
+        </div>
+      </div>
+
+      <div class="pq-view-head">
+        <div>
+          <h2>Instructivo Ciudadano PQRSDF</h2>
+          <p>Guía de radicación, definiciones PRO-MC-002, plazos y estados oficiales.</p>
+        </div>
+        <input type="search" id="pq-inst-search" class="pq-search-line"
+          placeholder="Buscar trámite, concepto o plazo...">
+      </div>
+
+      <div class="pq-text-tabs" id="pq-inst-nav">
+        <button type="button" class="pq-text-tab is-active" data-inst-target="pq-inst-radicacion">1. Cómo
+          radicar</button>
+        <button type="button" class="pq-text-tab" data-inst-target="pq-inst-conceptos">2. Definiciones</button>
+        <button type="button" class="pq-text-tab" data-inst-target="pq-inst-tiempos">3. Tiempos de respuesta</button>
+        <button type="button" class="pq-text-tab" data-inst-target="pq-inst-estados">4. Trazabilidad y estados</button>
+      </div>
+
+      <div id="pq-inst-radicacion" class="pq-inst-sec is-active pq-inst-searchable-sec">
+        <h3>Paso a paso para radicar su solicitud</h3>
+        <div class="pq-step-row pq-inst-item">
+          <span class="pq-step-num">01</span>
+          <div>
+            <h4>Acceso al formulario oficial</h4>
+            <p>Haga clic en <strong>"Realice su PQRSF"</strong> en la vista de inicio para ingresar al formulario seguro
+              alojado en tolima.gov.co.</p>
+          </div>
+        </div>
+        <div class="pq-step-row pq-inst-item">
+          <span class="pq-step-num">02</span>
+          <div>
+            <h4>Diligenciamiento de datos</h4>
+            <p>Complete la información solicitada, indique si actúa como Usuario o en representación de un Grupo de
+              Valor y seleccione la Dependencia correspondiente para agilizar el enrutamiento.</p>
+          </div>
+        </div>
+        <div class="pq-step-row pq-inst-item">
+          <span class="pq-step-num">03</span>
+          <div>
+            <h4>Generación del radicado</h4>
+            <p>Al enviar, el sistema genera un identificador único (Ej: PQRSDF-20260508...) que llegará a su correo y le
+              permitirá consultar el estado en línea.</p>
+          </div>
+        </div>
+        <div class="pq-legal-note pq-inst-item">
+          <strong>Horario (Decreto 0043):</strong> Jornada continua de <strong>7:00 a.m. a 4:00 p.m.</strong> Las solicitudes recibidas por fuera de este horario se radican el siguiente día hábil.
+        </div>
+      </div>
+
+      <div id="pq-inst-conceptos" class="pq-inst-sec pq-inst-searchable-sec">
+        <h3>Definiciones y Conceptos (PRO-MC-002)</h3>
+        <div class="pq-acc-list">
+          <div class="pq-acc-item pq-inst-item">
+            <button type="button" class="pq-acc-btn" aria-expanded="false">
+              <span>Diferencia entre Petición, Queja, Reclamo y Denuncia</span>
+              <span class="pq-acc-ico">+</span>
+            </button>
+            <div class="pq-acc-body">
+              <p><span class="pq-tag">Petición</span> Derecho para solicitar o reclamar ante la entidad por razones de
+                interés general o particular.</p>
+              <p><span class="pq-tag">Queja</span> Inconformidad generada por el comportamiento o conducta irregular de
+                uno o varios funcionarios.</p>
+              <p><span class="pq-tag">Reclamo</span> Exigir solución frente a la ineficiencia en la prestación de un
+                servicio por parte de la Gobernación.</p>
+              <p><span class="pq-tag">Denuncia</span> Puesta en conocimiento sobre una conducta irregular relacionada
+                con actos de corrupción o faltas disciplinarias.</p>
+            </div>
+          </div>
+
+          <div class="pq-acc-item pq-inst-item">
+            <button type="button" class="pq-acc-btn" aria-expanded="false">
+              <span>¿Qué es un Usuario, Grupo de Valor o Grupo de Interés?</span>
+              <span class="pq-acc-ico">+</span>
+            </button>
+            <div class="pq-acc-body">
+              <p><span class="pq-tag">Usuario</span> Persona natural o jurídica que recibe un producto o servicio.</p>
+              <p><span class="pq-tag">Grupo de Valor</span> Personas a quienes la Gobernación debe entregar resultados
+                concretos para mejorar su calidad de vida.</p>
+              <p><span class="pq-tag">Grupo de Interés</span> Actores que hacen seguimiento al manejo del presupuesto o
+                a la toma de decisiones.</p>
+            </div>
+          </div>
+
+          <div class="pq-acc-item pq-inst-item">
+            <button type="button" class="pq-acc-btn" aria-expanded="false">
+              <span>¿Qué es la Trazabilidad Digital?</span>
+              <span class="pq-acc-ico">+</span>
+            </button>
+            <div class="pq-acc-body">
+              <p>Es la capacidad de seguimiento en tiempo real de la solicitud desde su ingreso hasta su archivo
+                definitivo mediante herramientas tecnológicas que registran cada interacción.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pq-inst-tiempos" class="pq-inst-sec pq-inst-searchable-sec">
+        <h3>Tiempos de Respuesta (Ley 1755 de 2015)</h3>
+        <table class="pq-table pq-inst-item">
+          <thead>
+            <tr>
+              <th>Tipo de Solicitud</th>
+              <th>Plazo Legal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Solicitud de Información y Documentos</td>
+              <td><strong>10 días hábiles</strong></td>
+            </tr>
+            <tr>
+              <td>Peticiones, Quejas, Reclamos y Denuncias</td>
+              <td><strong>15 días hábiles</strong></td>
+            </tr>
+            <tr>
+              <td>Consultas (Conceptos jurídicos o técnicos)</td>
+              <td><strong>30 días hábiles</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="pq-inst-item" style="font-size: 0.86rem; color: var(--p-muted);">* El conteo se realiza en días
+          hábiles (no incluye sábados, domingos ni festivos).</p>
+      </div>
+
+      <div id="pq-inst-estados" class="pq-inst-sec pq-inst-searchable-sec">
+        <h3>Trazabilidad y Estados Oficiales</h3>
+        <p class="pq-inst-item" style="margin: 0 0 18px; color: var(--p-muted); font-size: 0.92rem;">El ciclo de vida de
+          toda solicitud se rige por los siguientes siete (7) estados administrativos:</p>
+        <div class="pq-states-list">
+          <div class="pq-state-row pq-inst-item">
+            <span class="pq-state-dot"></span>
+            <div>
+              <h4>1. Recibido</h4>
+              <p>Ingreso de la solicitud al sistema de la Gobernación.</p>
+            </div>
+          </div>
+          <div class="pq-state-row pq-inst-item">
+            <span class="pq-state-dot"></span>
+            <div>
+              <h4>2. En Trámite</h4>
+              <p>Asignación a dependencia competente y gestión activa.</p>
+            </div>
+          </div>
+          <div class="pq-state-row pq-inst-item">
+            <span class="pq-state-dot d-gold"></span>
+            <div>
+              <h4>3. En Revisión (Aprobación)</h4>
+              <p>Respuesta proyectada, en proceso de validación y firma.</p>
+            </div>
+          </div>
+          <div class="pq-state-row pq-inst-item">
+            <span class="pq-state-dot d-vino"></span>
+            <div>
+              <h4>4. Requerimiento al Ciudadano</h4>
+              <p>Se suspende el tiempo mientras usted amplía la información solicitada.</p>
+            </div>
+          </div>
+          <div class="pq-state-row pq-inst-item">
+            <span class="pq-state-dot"></span>
+            <div>
+              <h4>5. Trasladado (Legal)</h4>
+              <p>Remitido a otra entidad del Estado por no ser competencia de la Gobernación.</p>
+            </div>
+          </div>
+          <div class="pq-state-row pq-inst-item">
+            <span class="pq-state-dot d-green"></span>
+            <div>
+              <h4>6. Resuelto</h4>
+              <p>Se ha emitido la respuesta de fondo al requerimiento.</p>
+            </div>
+          </div>
+          <div class="pq-state-row pq-inst-item">
+            <span class="pq-state-dot d-gray"></span>
+            <div>
+              <h4>7. Cerrado</h4>
+              <p>Notificación efectiva al ciudadano y archivo definitivo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: RESPUESTAS PÚBLICAS -->
+    <section id="pq-view-respuestas" class="pq-view">
+      <div class="pq-subnav">
+        <a class="pq-back" href="#inicio" data-pq-view="inicio">← Inicio</a>
+        <div class="pq-sublinks">
+          <a class="pq-sublink" href="#consulta" data-pq-view="consulta">Consulta Radicado</a>
+          <a class="pq-sublink" href="#instructivo" data-pq-view="instructivo">Instructivo</a>
+          <a class="pq-sublink is-active" href="#respuestas" data-pq-view="respuestas">Respuestas Públicas</a>
+          <a class="pq-sublink" href="#faq" data-pq-view="faq">Preguntas Frecuentes</a>
+        </div>
+      </div>
+
+      <div class="pq-view-head">
+        <div>
+          <h2>Respuestas a Denuncias y Quejas Anónimas</h2>
+          <p>Publicación por 5 días hábiles cuando no hay datos de contacto (CPACA, Art. 69).</p>
+        </div>
+        <a class="pq-btn-outline"
+          href="https://drive.google.com/embeddedfolderview?id=1qlaVWlwpIio_aRlRtA47_25PWj1gumUQ#grid" target="_blank"
+          rel="noopener noreferrer">Abrir carpeta ↗</a>
+      </div>
+
+      <div class="pq-frame-shell">
+        <iframe id="pq-frame-respuestas" title="Carpeta de respuestas públicas a denuncias y quejas anónimas"
+          data-src="https://drive.google.com/embeddedfolderview?id=1qlaVWlwpIio_aRlRtA47_25PWj1gumUQ#grid"
+          style="height: 680px;">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- VISTA 5: PREGUNTAS FRECUENTES -->
+    <section id="pq-view-faq" class="pq-view">
+      <div class="pq-subnav">
+        <a class="pq-back" href="#inicio" data-pq-view="inicio">← Inicio</a>
+        <div class="pq-sublinks">
+          <a class="pq-sublink" href="#consulta" data-pq-view="consulta">Consulta Radicado</a>
+          <a class="pq-sublink" href="#instructivo" data-pq-view="instructivo">Instructivo</a>
+          <a class="pq-sublink" href="#respuestas" data-pq-view="respuestas">Respuestas Públicas</a>
+          <a class="pq-sublink is-active" href="#faq" data-pq-view="faq">Preguntas Frecuentes</a>
+        </div>
+      </div>
+
+      <div class="pq-view-head">
+        <div>
+          <h2>Preguntas Frecuentes</h2>
+          <p>Respuestas rápidas sobre radicación, adjuntos, seguimiento y datos personales.</p>
+        </div>
+        <input type="search" id="pq-faq-search" class="pq-search-line"
+          placeholder="Buscar pregunta...">
+      </div>
+
+      <div class="pq-text-tabs" id="pq-faq-tabs">
+        <button type="button" class="pq-text-tab is-active" data-filter="all">Todas</button>
+        <button type="button" class="pq-text-tab" data-filter="general">General</button>
+        <button type="button" class="pq-text-tab" data-filter="envio">Envío y Formulario</button>
+        <button type="button" class="pq-text-tab" data-filter="seguimiento">Seguimiento y Respuesta</button>
+        <button type="button" class="pq-text-tab" data-filter="accesibilidad">Accesibilidad</button>
+      </div>
+
+      <div class="pq-acc-list" id="pq-faq-list">
+        <div class="pq-acc-item" data-category="general">
+          <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿Qué significa PQRSDF?</span><span
+              class="pq-acc-ico">+</span></button>
+          <div class="pq-acc-body">
+            <p>PQRSDF es la sigla para Peticiones, Quejas, Reclamos, Sugerencias, Denuncias y Felicitaciones. Es el
+              sistema mediante el cual los ciudadanos interactúan con la Gobernación para solicitar información,
+              presentar inconformidades o proponer mejoras.</p>
+          </div>
+        </div>
+
+        <div class="pq-acc-item" data-category="seguimiento">
+          <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿Qué pasa después de enviar mi
+              solicitud?</span><span class="pq-acc-ico">+</span></button>
+          <div class="pq-acc-body">
+            <p>Inmediatamente después de enviar, el sistema muestra una confirmación con fecha y hora de recepción y
+              envía a su correo electrónico el número de radicado oficial y la fecha límite de respuesta para hacerle
+              seguimiento.</p>
+          </div>
+        </div>
+
+        <div class="pq-acc-item" data-category="general">
+          <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿Puedo presentar una queja o denuncia de
+              forma anónima?</span><span class="pq-acc-ico">+</span></button>
+          <div class="pq-acc-body">
+            <p>Sí, el formulario permite presentar quejas o denuncias anónimas. Al seleccionar la opción de envío
+              anónimo, se deshabilitan los campos de datos personales como nombre o correo electrónico.</p>
+          </div>
+        </div>
+
+        <div class="pq-acc-item" data-category="envio">
+          <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿Puedo adjuntar archivos? ¿Hay
+              restricciones de formato o tamaño?</span><span class="pq-acc-ico">+</span></button>
+          <div class="pq-acc-body">
+            <p>Sí, puede adjuntar soportes en formato .pdf, .jpg, .jpeg o .png (también documentos según el formulario
+              habilitado), con un tamaño máximo de 5 MB por archivo y hasta 5 archivos por solicitud.</p>
+          </div>
+        </div>
+
+        <div class="pq-acc-item" data-category="seguimiento">
+          <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿Cómo puedo consultar el estado de mi
+              solicitud?</span><span class="pq-acc-ico">+</span></button>
+          <div class="pq-acc-body">
+            <p>Ingrese a la sección <strong>Consulte el estado de su PQRSF</strong> en este portal e introduzca su
+              número de radicado.</p>
+          </div>
+        </div>
+
+        <div class="pq-acc-item" data-category="envio">
+          <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿El formulario me avisa si cometo un
+              error al llenarlo?</span><span class="pq-acc-ico">+</span></button>
+          <div class="pq-acc-body">
+            <p>Sí, el formulario cuenta con validación de campos que indica de forma visible si falta información
+              obligatoria o si un dato (como el correo electrónico) tiene formato incorrecto.</p>
+          </div>
+        </div>
+
+        <div class="pq-acc-item" data-category="accesibilidad">
+          <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿Puedo usar el formulario desde mi
+              celular?</span><span class="pq-acc-ico">+</span></button>
+          <div class="pq-acc-body">
+            <p>Sí, tanto el portal como el formulario cuentan con diseño adaptable (responsive) para navegarse y
+              diligenciarse desde teléfonos móviles y tabletas.</p>
+          </div>
+        </div>
+
+        <div class="pq-acc-item" data-category="accesibilidad">
+          <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿El sitio es accesible si uso solo el
+              teclado?</span><span class="pq-acc-ico">+</span></button>
+          <div class="pq-acc-body">
+            <p>Sí, cumple con directrices de accesibilidad para navegar entre tarjetas, secciones y campos del
+              formulario usando la tecla Tab y Enter.</p>
+          </div>
+        </div>
+
+        <div class="pq-acc-item" data-category="general">
+          <button type="button" class="pq-acc-btn" aria-expanded="false"><span>¿Qué hacen con mis datos
+              personales?</span><span class="pq-acc-ico">+</span></button>
+          <div class="pq-acc-body">
+            <p>Sus datos son recolectados y tratados conforme a la Política de Tratamiento de Datos de la Gobernación
+              del Tolima, en cumplimiento de la Ley 1581 de 2012 (Habeas Data).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById('pqrsdf-portal-root');
+      if (!root) return;
+
+      /* Pegar aquí la URL /exec publicada en Google Apps Script */
+      var CONSULTA_API_URL = 'https://script.google.com/macros/s/AKfycbwxAJJfZuzqaEpSF8_iePMsde_rFYKPRruysiDlC58o4zgMlc_twhMsM3gGXB2PDr4L/exec';
+
+      var validViews = ['inicio', 'consulta', 'instructivo', 'respuestas', 'faq'];
+
+      function loadLazyIframe(viewName) {
+        if (viewName !== 'respuestas') return;
+        var frame = root.querySelector('#pq-frame-respuestas');
+        if (frame && !frame.getAttribute('src') && frame.getAttribute('data-src')) {
+          frame.setAttribute('src', frame.getAttribute('data-src'));
+        }
+      }
+
+      function activateView(viewName, updateHash) {
+        if (validViews.indexOf(viewName) === -1) viewName = 'inicio';
+
+        root.querySelectorAll('.pq-view').forEach(function (sec) {
+          sec.classList.toggle('is-active', sec.id === 'pq-view-' + viewName);
+        });
+
+        loadLazyIframe(viewName);
+
+        if (updateHash && window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#' + viewName);
+        }
+
+        root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      root.querySelectorAll('[data-pq-view]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          activateView(el.getAttribute('data-pq-view'), true);
+        });
       });
 
-      if (willOpen) {
-        item.classList.add('is-open');
-        btn.setAttribute('aria-expanded', 'true');
-        var ico = btn.querySelector('.pq-acc-ico');
-        if (ico) ico.textContent = '×';
-      }
-    });
-  });
-
-  var instTabs = root.querySelectorAll('#pq-inst-nav .pq-text-tab[data-inst-target]');
-  var instSecs = root.querySelectorAll('.pq-inst-searchable-sec');
-  var instSearch = root.querySelector('#pq-inst-search');
-
-  function showInstSection(targetId) {
-    instTabs.forEach(function (t) {
-      t.classList.toggle('is-active', t.getAttribute('data-inst-target') === targetId);
-    });
-    instSecs.forEach(function (sec) {
-      sec.style.display = '';
-      sec.classList.toggle('is-active', sec.id === targetId);
-    });
-  }
-
-  instTabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      if (instSearch && instSearch.value !== '') {
-        instSearch.value = '';
-        root.querySelectorAll('.pq-inst-item').forEach(function (it) {
-          it.classList.remove('pq-hidden');
+      /* Flip-cards dinámicas (clic táctil y teclado; el enlace de radicación navega directo) */
+      root.querySelectorAll('.pq-flip').forEach(function (card) {
+        card.addEventListener('click', function (e) {
+          if (e.target.closest('a')) return;
+          card.classList.toggle('is-flipped');
         });
-      }
-      showInstSection(tab.getAttribute('data-inst-target'));
-    });
-  });
-
-  if (instSearch) {
-    instSearch.addEventListener('input', function () {
-      var term = instSearch.value.toLowerCase().trim();
-      if (!term) {
-        root.querySelectorAll('.pq-inst-item').forEach(function (it) {
-          it.classList.remove('pq-hidden');
-        });
-        var activeTab = root.querySelector('#pq-inst-nav .pq-text-tab.is-active');
-        showInstSection(activeTab ? activeTab.getAttribute('data-inst-target') : 'pq-inst-radicacion');
-        return;
-      }
-
-      instSecs.forEach(function (sec) {
-        var hasMatch = false;
-        sec.querySelectorAll('.pq-inst-item').forEach(function (item) {
-          var match = item.textContent.toLowerCase().indexOf(term) !== -1;
-          item.classList.toggle('pq-hidden', !match);
-          if (match) {
-            hasMatch = true;
-            if (item.classList.contains('pq-acc-item')) {
-              item.classList.add('is-open');
-              var b = item.querySelector('.pq-acc-btn');
-              var ic = item.querySelector('.pq-acc-ico');
-              if (b) b.setAttribute('aria-expanded', 'true');
-              if (ic) ic.textContent = '×';
-            }
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            if (document.activeElement && document.activeElement.tagName === 'A') return;
+            e.preventDefault();
+            card.classList.toggle('is-flipped');
           }
         });
-        sec.style.display = hasMatch ? 'block' : 'none';
       });
-    });
-  }
 
-  var faqTabs = root.querySelectorAll('#pq-faq-tabs .pq-text-tab');
-  var faqItems = root.querySelectorAll('#pq-faq-list .pq-acc-item');
-  var faqSearch = root.querySelector('#pq-faq-search');
+      /* Acordeones (Instructivo + FAQ) */
+      root.querySelectorAll('.pq-acc-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.pq-acc-item');
+          var container = item.parentElement;
+          var willOpen = !item.classList.contains('is-open');
 
-  faqTabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var filter = tab.getAttribute('data-filter');
-      faqTabs.forEach(function (t) { t.classList.remove('is-active'); });
-      tab.classList.add('is-active');
-      if (faqSearch) faqSearch.value = '';
-      faqItems.forEach(function (item) {
-        var cat = item.getAttribute('data-category');
-        item.classList.toggle('pq-hidden', !(filter === 'all' || cat === filter));
+          container.querySelectorAll('.pq-acc-item').forEach(function (other) {
+            other.classList.remove('is-open');
+            var ob = other.querySelector('.pq-acc-btn');
+            var oi = other.querySelector('.pq-acc-ico');
+            if (ob) ob.setAttribute('aria-expanded', 'false');
+            if (oi) oi.textContent = '+';
+          });
+
+          if (willOpen) {
+            item.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+            var ico = btn.querySelector('.pq-acc-ico');
+            if (ico) ico.textContent = '×';
+          }
+        });
       });
-    });
-  });
 
-  if (faqSearch) {
-    faqSearch.addEventListener('input', function () {
-      var term = faqSearch.value.toLowerCase().trim();
-      if (term) {
-        faqTabs.forEach(function (t) {
-          t.classList.toggle('is-active', t.getAttribute('data-filter') === 'all');
+      /* Sub-pestañas y buscador del Instructivo */
+      var instTabs = root.querySelectorAll('#pq-inst-nav .pq-text-tab[data-inst-target]');
+      var instSecs = root.querySelectorAll('.pq-inst-searchable-sec');
+      var instSearch = root.querySelector('#pq-inst-search');
+
+      function showInstSection(targetId) {
+        instTabs.forEach(function (t) {
+          t.classList.toggle('is-active', t.getAttribute('data-inst-target') === targetId);
+        });
+        instSecs.forEach(function (sec) {
+          sec.style.display = '';
+          sec.classList.toggle('is-active', sec.id === targetId);
         });
       }
-      faqItems.forEach(function (item) {
-        var match = item.textContent.toLowerCase().indexOf(term) !== -1;
-        item.classList.toggle('pq-hidden', !match);
+
+      instTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          if (instSearch && instSearch.value !== '') {
+            instSearch.value = '';
+            root.querySelectorAll('.pq-inst-item').forEach(function (it) {
+              it.classList.remove('pq-hidden');
+            });
+          }
+          showInstSection(tab.getAttribute('data-inst-target'));
+        });
       });
-    });
-  }
 
-  var searchForm = root.querySelector('#pq-search-form');
-  var radInput = root.querySelector('#pq-radicado-input');
-  var searchBtn = root.querySelector('#pq-lookup-submit');
-  var lookupOut = root.querySelector('#pq-lookup-output');
+      if (instSearch) {
+        instSearch.addEventListener('input', function () {
+          var term = instSearch.value.toLowerCase().trim();
+          if (!term) {
+            root.querySelectorAll('.pq-inst-item').forEach(function (it) {
+              it.classList.remove('pq-hidden');
+            });
+            var activeTab = root.querySelector('#pq-inst-nav .pq-text-tab.is-active');
+            showInstSection(activeTab ? activeTab.getAttribute('data-inst-target') : 'pq-inst-radicacion');
+            return;
+          }
 
-  function escHtml(val) {
-    var d = document.createElement('div');
-    d.textContent = val == null ? '' : String(val);
-    return d.innerHTML;
-  }
+          instSecs.forEach(function (sec) {
+            var hasMatch = false;
+            sec.querySelectorAll('.pq-inst-item').forEach(function (item) {
+              var match = item.textContent.toLowerCase().indexOf(term) !== -1;
+              item.classList.toggle('pq-hidden', !match);
+              if (match) {
+                hasMatch = true;
+                if (item.classList.contains('pq-acc-item')) {
+                  item.classList.add('is-open');
+                  var b = item.querySelector('.pq-acc-btn');
+                  var ic = item.querySelector('.pq-acc-ico');
+                  if (b) b.setAttribute('aria-expanded', 'true');
+                  if (ic) ic.textContent = '×';
+                }
+              }
+            });
+            sec.style.display = hasMatch ? 'block' : 'none';
+          });
+        });
+      }
 
-  function renderMsg(text, kind) {
-    if (!lookupOut) return;
-    var cls = 'pq-lookup-msg' + (kind ? ' is-' + kind : '');
-    lookupOut.innerHTML = '<div class="' + cls + '">' + escHtml(text) + '</div>';
-  }
+      /* Filtro y búsqueda de FAQ */
+      var faqTabs = root.querySelectorAll('#pq-faq-tabs .pq-text-tab');
+      var faqItems = root.querySelectorAll('#pq-faq-list .pq-acc-item');
+      var faqSearch = root.querySelector('#pq-faq-search');
 
-  function classifyState(rawEstado) {
-    var s = (rawEstado || '').toLowerCase();
-    if (s.indexOf('cerrado') !== -1) return { step: 4, pill: 'st-gray', special: '' };
-    if (s.indexOf('resuelto') !== -1 || s.indexOf('respondido') !== -1) return { step: 3, pill: 'st-green', special: '' };
-    if (s.indexOf('requerimiento') !== -1) return { step: 1, pill: 'st-vino', special: 'Trámite pausado a la espera de información o documentos adicionales por parte del ciudadano.' };
-    if (s.indexOf('trasladado') !== -1) return { step: 1, pill: 'st-gold', special: 'Solicitud trasladada por competencia a la entidad correspondiente.' };
-    if (s.indexOf('revis') !== -1 || s.indexOf('aprob') !== -1) return { step: 2, pill: 'st-gold', special: '' };
-    if (s.indexOf('trámite') !== -1 || s.indexOf('tramite') !== -1 || s.indexOf('proceso') !== -1) return { step: 1, pill: '', special: '' };
-    return { step: 0, pill: '', special: '' };
-  }
+      faqTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          faqTabs.forEach(function (t) { t.classList.remove('is-active'); });
+          tab.classList.add('is-active');
+          if (faqSearch) faqSearch.value = '';
+          faqItems.forEach(function (item) {
+            var cat = item.getAttribute('data-category');
+            item.classList.toggle('pq-hidden', !(filter === 'all' || cat === filter));
+          });
+        });
+      });
 
-  function renderResult(d) {
-    if (!lookupOut) return;
-    var estado = d.estado || 'Recibido';
-    var info = classifyState(estado);
-    var labels = ['Recibido', 'En Trámite', 'En Revisión', 'Resuelto', 'Cerrado'];
-    var stepsHtml = '';
-    for (var idx = 0; idx < labels.length; idx++) {
-      var cls = 'pq-pstep';
-      if (idx < info.step) cls += ' is-done';
-      else if (idx === info.step) cls += ' is-current';
-      stepsHtml += '<div class="' + cls + '">' + labels[idx] + '</div>';
-    }
+      if (faqSearch) {
+        faqSearch.addEventListener('input', function () {
+          var term = faqSearch.value.toLowerCase().trim();
+          if (term) {
+            faqTabs.forEach(function (t) {
+              t.classList.toggle('is-active', t.getAttribute('data-filter') === 'all');
+            });
+          }
+          faqItems.forEach(function (item) {
+            var match = item.textContent.toLowerCase().indexOf(term) !== -1;
+            item.classList.toggle('pq-hidden', !match);
+          });
+        });
+      }
 
-    var specialHtml = info.special
-      ? '<div class="pq-legal-note" style="margin: 12px 0 0;">' + escHtml(info.special) + '</div>'
-      : '';
+      /* Buscador nativo de radicados (Apps Script + AppSheet API v2) */
+      var searchForm = root.querySelector('#pq-search-form');
+      var radInput = root.querySelector('#pq-radicado-input');
+      var searchBtn = root.querySelector('#pq-lookup-submit');
+      var lookupOut = root.querySelector('#pq-lookup-output');
 
-    var tipoText = d.tipo ? 'Tipo: ' + escHtml(d.tipo) : 'Solicitud registrada';
+      function escHtml(val) {
+        var d = document.createElement('div');
+        d.textContent = val == null ? '' : String(val);
+        return d.innerHTML;
+      }
 
-    lookupOut.innerHTML =
-      '<div class="pq-res-head">' +
-        '<div>' +
-          '<span class="pq-kicker">Radicado oficial</span>' +
+      function renderMsg(text, kind) {
+        if (!lookupOut) return;
+        var cls = 'pq-lookup-msg' + (kind ? ' is-' + kind : '');
+        lookupOut.innerHTML = '<div class="' + cls + '">' + escHtml(text) + '</div>';
+      }
+
+      function classifyState(rawEstado) {
+        var s = (rawEstado || '').toLowerCase();
+        if (s.indexOf('cerrado') !== -1) return { step: 4, pill: 'st-gray', special: '' };
+        if (s.indexOf('resuelto') !== -1 || s.indexOf('respondido') !== -1) return { step: 3, pill: 'st-green', special: '' };
+        if (s.indexOf('requerimiento') !== -1) return { step: 1, pill: 'st-vino', special: 'Trámite pausado a la espera de información o documentos adicionales por parte del ciudadano.' };
+        if (s.indexOf('trasladado') !== -1) return { step: 1, pill: 'st-gold', special: 'Solicitud trasladada por competencia a la entidad correspondiente.' };
+        if (s.indexOf('revis') !== -1 || s.indexOf('aprob') !== -1) return { step: 2, pill: 'st-gold', special: '' };
+        if (s.indexOf('trámite') !== -1 || s.indexOf('tramite') !== -1 || s.indexOf('proceso') !== -1) return { step: 1, pill: '', special: '' };
+        return { step: 0, pill: '', special: '' };
+      }
+
+      function renderResult(d) {
+        if (!lookupOut) return;
+        var estado = d.estado || 'Recibido';
+        var info = classifyState(estado);
+        var labels = ['Recibido', 'En Trámite', 'En Revisión', 'Resuelto', 'Cerrado'];
+        var stepsHtml = '';
+        for (var idx = 0; idx < labels.length; idx++) {
+          var cls = 'pq-pstep';
+          if (idx < info.step) cls += ' is-done';
+          else if (idx === info.step) cls += ' is-current';
+          stepsHtml += '<div class="' + cls + '">' + labels[idx] + '</div>';
+        }
+
+        var specialHtml = info.special
+          ? '<div class="pq-legal-note" style="margin: 16px 0 0;">' + escHtml(info.special) + '</div>'
+          : '';
+
+        var tipoText = d.tipo ? 'Tipo: ' + escHtml(d.tipo) : 'Solicitud registrada en el sistema';
+
+        lookupOut.innerHTML =
+          '<div class="pq-res-head">' +
+          '<div>' +
+          '<span class="pq-kicker" style="margin-bottom: 2px;">Radicado oficial</span>' +
           '<h3 class="pq-res-code">' + escHtml(d.radicado) + '</h3>' +
           '<p class="pq-res-type">' + tipoText + '</p>' +
-        '</div>' +
-        '<span class="pq-status-pill ' + info.pill + '">' + escHtml(estado) + '</span>' +
-      '</div>' +
-      '<div class="pq-progress-wrap">' +
-        '<div class="pq-progress-steps">' + stepsHtml + '</div>' +
-        specialHtml +
-      '</div>' +
-      '<div class="pq-meta-grid">' +
-        '<div><span class="pq-meta-label">Dependencia</span><span class="pq-meta-val">' + escHtml(d.dependencia || 'Por asignar') + '</span></div>' +
-        '<div><span class="pq-meta-label">Radicación</span><span class="pq-meta-val">' + escHtml(d.fechaRadicacion || 'No disponible') + '</span></div>' +
-        '<div><span class="pq-meta-label">Fecha límite</span><span class="pq-meta-val">' + escHtml(d.fechaLimite || 'No aplica') + '</span></div>' +
-      '</div>' +
-      '<p class="pq-privacy-foot">Por protección de datos (Ley 1581 de 2012), la respuesta oficial se remite únicamente al correo registrado en su solicitud.</p>';
-  }
+          '</div>' +
+          '<span class="pq-status-pill ' + info.pill + '">' + escHtml(estado) + '</span>' +
+          '</div>' +
+          '<div class="pq-progress-wrap">' +
+          '<div class="pq-progress-steps">' + stepsHtml + '</div>' +
+          specialHtml +
+          '</div>' +
+          '<div class="pq-meta-grid">' +
+          '<div><span class="pq-meta-label">Dependencia responsable</span><span class="pq-meta-val">' + escHtml(d.dependencia || 'Por asignar') + '</span></div>' +
+          '<div><span class="pq-meta-label">Fecha de radicación</span><span class="pq-meta-val">' + escHtml(d.fechaRadicacion || 'No disponible') + '</span></div>' +
+          '<div><span class="pq-meta-label">Fecha límite de respuesta</span><span class="pq-meta-val">' + escHtml(d.fechaLimite || 'No aplica') + '</span></div>' +
+          '</div>' +
+          '<p class="pq-privacy-foot">Para proteger sus datos personales (Ley 1581 de 2012), la información de detalle y la respuesta oficial se remiten únicamente al correo registrado en su solicitud.</p>';
+      }
 
-  function runLookup(rawVal) {
-    var rad = (rawVal || '').trim().toUpperCase();
-    if (!rad || !/^[A-Z0-9\-]{8,40}$/.test(rad)) {
-      renderMsg('Ingrese un número de radicado válido (ej: PQRSDF-20261001-140446-636).', 'error');
-      return;
-    }
-    if (!CONSULTA_API_URL) {
-      renderMsg('El servicio de consulta aún está pendiente de enlazar la URL de Google Apps Script.', 'warn');
-      return;
-    }
-
-    if (searchBtn) {
-      searchBtn.disabled = true;
-      searchBtn.textContent = 'Consultando...';
-    }
-    renderMsg('Buscando el radicado ' + rad + '...', '');
-
-    fetch(CONSULTA_API_URL + '?radicado=' + encodeURIComponent(rad), { method: 'GET' })
-      .then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      })
-      .then(function (res) {
-        if (!res || !res.ok) {
-          renderMsg((res && res.error) ? res.error : 'No fue posible completar la consulta en este momento.', 'error');
+      function runLookup(rawVal) {
+        var rad = (rawVal || '').trim().toUpperCase();
+        if (!rad || !/^[A-Z0-9\-]{8,40}$/.test(rad)) {
+          renderMsg('Ingrese un número de radicado válido (por ejemplo: PQRSDF-20261001-140446-636).', 'error');
           return;
         }
-        if (!res.found || !res.data) {
-          renderMsg('No se encontró ningún registro con el radicado "' + rad + '". Verifique los caracteres e intente nuevamente.', 'warn');
+        if (!CONSULTA_API_URL) {
+          renderMsg('El servicio de consulta aún está pendiente de enlazar la URL de Google Apps Script (CONSULTA_API_URL).', 'warn');
           return;
         }
-        renderResult(res.data);
-      })
-      .catch(function () {
-        renderMsg('No fue posible conectarse con el servicio de consulta. Intente nuevamente en unos momentos.', 'error');
-      })
-      .finally(function () {
+
         if (searchBtn) {
-          searchBtn.disabled = false;
-          searchBtn.textContent = 'Consultar';
+          searchBtn.disabled = true;
+          searchBtn.textContent = 'Consultando...';
         }
+        renderMsg('Buscando el radicado ' + rad + '...', '');
+
+        fetch(CONSULTA_API_URL + '?radicado=' + encodeURIComponent(rad), { method: 'GET' })
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then(function (res) {
+            if (!res || !res.ok) {
+              renderMsg((res && res.error) ? res.error : 'No fue posible completar la consulta en este momento.', 'error');
+              return;
+            }
+            if (!res.found || !res.data) {
+              renderMsg('No se encontró ningún registro con el radicado "' + rad + '". Verifique los caracteres e intente nuevamente.', 'warn');
+              return;
+            }
+            renderResult(res.data);
+          })
+          .catch(function () {
+            renderMsg('No fue posible conectarse con el servicio de consulta. Intente nuevamente en unos momentos.', 'error');
+          })
+          .finally(function () {
+            if (searchBtn) {
+              searchBtn.disabled = false;
+              searchBtn.textContent = 'Consultar';
+            }
+          });
+      }
+
+      if (searchForm && radInput) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          runLookup(radInput.value);
+        });
+      }
+
+      var urlParams = new URLSearchParams(window.location.search || '');
+      var qRad = urlParams.get('radicado');
+      if (qRad && radInput) {
+        radInput.value = qRad;
+        activateView('consulta', false);
+        runLookup(qRad);
+      }
+
+      var initialHash = (window.location.hash || '').replace('#', '').toLowerCase();
+      if (!qRad && validViews.indexOf(initialHash) !== -1) {
+        activateView(initialHash, false);
+      }
+      window.addEventListener('hashchange', function () {
+        var h = (window.location.hash || '').replace('#', '').toLowerCase();
+        if (validViews.indexOf(h) !== -1) activateView(h, false);
       });
-  }
 
-  if (searchForm && radInput) {
-    searchForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      runLookup(radInput.value);
-    });
-  }
-
-  var urlParams = new URLSearchParams(window.location.search || '');
-  var qRad = urlParams.get('radicado');
-  if (qRad && radInput) {
-    radInput.value = qRad;
-    activateView('consulta', false);
-    runLookup(qRad);
-  }
-
-  var initialHash = (window.location.hash || '').replace('#', '').toLowerCase();
-  if (!qRad && validViews.indexOf(initialHash) !== -1) {
-    activateView(initialHash, false);
-  }
-  window.addEventListener('hashchange', function () {
-    var h = (window.location.hash || '').replace('#', '').toLowerCase();
-    if (validViews.indexOf(h) !== -1) activateView(h, false);
-  });
-
-  if (window.parent !== window && typeof ResizeObserver !== 'undefined') {
-    var sendHeight = function () {
-      window.parent.postMessage({ type: 'pqrsdf-resize', height: root.scrollHeight }, '*');
-    };
-    var ro = new ResizeObserver(sendHeight);
-    ro.observe(root);
-    sendHeight();
-  }
-})();
-</script>
+      if (window.parent !== window && typeof ResizeObserver !== 'undefined') {
+        var sendHeight = function () {
+          window.parent.postMessage({ type: 'pqrsdf-resize', height: root.scrollHeight }, '*');
+        };
+        var ro = new ResizeObserver(sendHeight);
+        ro.observe(root);
+        sendHeight();
+      }
+    })();
+  </script>
 </div>
-
 </body>
 </html>
